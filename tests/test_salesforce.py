@@ -204,4 +204,28 @@ def test_changed_opportunities_are_paginated_and_parsed():
     assert [c.stage for c in changes] == ["Qualification", "Closed Won"]
     assert changes[0].changed_at == datetime(2026, 12, 5, 10, 0, tzinfo=UTC)
     assert changes[1].crm_account_id is None
-    assert "LastStageChangeDate > 2026-12-01T00:00:00Z" in first.calls.last.request.url.params["q"]
+    assert "SystemModstamp > 2026-12-01T00:00:00Z" in first.calls.last.request.url.params["q"]
+
+@respx.mock
+def test_new_opportunity_without_stage_change_date_uses_created_date():
+    respx.post(TOKEN_URL).mock(return_value=token())
+    respx.get(QUERY_URL).mock(
+        return_value=httpx.Response(
+            200,
+            json={
+                "done": True,
+                "records": [
+                    {
+                        "Id": "006C",
+                        "AccountId": "001A",
+                        "StageName": "Prospecting",
+                        "LastStageChangeDate": None,
+                        "CreatedDate": "2026-12-05T21:26:14.000+0000",
+                    }
+                ],
+            },
+        )
+    )
+    (change,) = client().get_changed_opportunities(datetime(2026, 12, 1, tzinfo=UTC))
+    assert change.stage == "Prospecting"
+    assert change.changed_at == datetime(2026, 12, 5, 21, 26, 14, tzinfo=UTC)

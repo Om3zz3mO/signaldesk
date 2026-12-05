@@ -238,20 +238,22 @@ class SalesforceClient(CRMClient):
 
     def get_changed_opportunities(self, since: datetime) -> list[OpportunityChange]:
         soql = (
-            "SELECT Id, AccountId, StageName, LastStageChangeDate FROM Opportunity "
-            f"WHERE LastStageChangeDate > {_stamp(since)} ORDER BY LastStageChangeDate ASC"
+            "SELECT Id, AccountId, StageName, LastStageChangeDate, CreatedDate "
+            "FROM Opportunity "
+            f"WHERE SystemModstamp > {_stamp(since)} ORDER BY SystemModstamp ASC"
         )
         resp = self._send("GET", f"/services/data/{self._version}/query", params={"q": soql})
         changes: list[OpportunityChange] = []
         while True:
             data = resp.json()
             for row in data.get("records", []):
+                stamp = row.get("LastStageChangeDate") or row["CreatedDate"]
                 changes.append(
                     OpportunityChange(
                         row["Id"],
                         row.get("AccountId"),
                         row["StageName"],
-                        _parse_dt(row["LastStageChangeDate"]),
+                        _parse_dt(stamp),
                     )
                 )
             if data.get("done", True) or not data.get("nextRecordsUrl"):
