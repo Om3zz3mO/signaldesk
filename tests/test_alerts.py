@@ -1,0 +1,192 @@
+from datetime import date, timedelta
+
+from sqlalchemy import func, select
+
+from signaldesk.alerts.dispatch import send_daily_alerts
+from signaldesk.db.models import Account, AlertSent, OutreachEvent, Rep, Score, Signal
+
+TODAY = date(2026, 12, 5)
+REASONS = [
+    {"rule": "tisax", "points": 30, "text": "mentions TISAX"},
+    {"rule": "security_role", "points": 25, "text": "hiring a security role"},
+]
+
+
+class Outbox:
+    def __init__(self, ok=True):
+        self.ok = ok
+        self.sent = []
+
+    def __call__(self, text, chat_id=None):
+        self.sent.append((text, chat_id))
+        return self.ok
+
+
+def make_rep(session, name, countries, capacity=5, chat="auto", ooo=None):
+    if chat == "auto":
+        chat = f"chat-{name}"
+    rep = Rep(
+        name=name, countries=countries, languages=[], capacity=capacity,
+        telegram_chat_id=chat, ooo_until=ooo,
+    )
+    session.add(rep)
+    session.commit()
+    return rep
+
+
+def make_account(session, name, country, score, url=None, assigned=None):
+    acc = Account(
+        signaldesk_id=f"id-{name}", name=name, name_norm=name.lower(),
+        country=country, assigned_rep_id=assigned,
+    )
+    session.add(acc)
+    session.flush()
+    session.add(Score(account_id=acc.id, score=score, rules_version="v1", reasons=REASONS))
+    if url:
+        session.add(
+            Signal(
+                account_id=acc.id, type="tisax", source="t", strength=30,
+                evidence_url=url, dedupe_key=f"k-{name}",
+            )
+        )
+    session.commit()
+    return acc
+
+
+def count(session, model) -> int:
+    return session.scalar(select(func.count()).select_from(model))
+
+
+def names(outbox) -> list[str]:
+    return [text.split(" today")[0] for text, _ in outbox.sent]
+
+
+def test_best_accounts_first_and_capacity_respected(session):
+    make_rep(session, "de", ["DE"], capacity=2)
+    make_account(session, "low", "DE", 70)
+    make_account(session, "top", "DE", 90)
+    make_account(session, "mid", "DE", 80)
+    out = Outbox()
+    summary = send_daily_alerts(session, send=out, today=TODAY)
+    assert (summary.sent, summary.no_rep) == (2, 1)
+    assert names(out) == ["Call top", "Call mid"]
+
+
+def test_rerun_same_day_sends_nothing(session):
+    make_rep(session, "de", ["DE"])
+    make_account(session, "acme", "DE", 80)
+    out = Outbox()
+    assert send_daily_alerts(session, send=out, today=TODAY).sent == 1
+    again = send_daily_alerts(session, send=out, today=TODAY)
+    assert (again.sent, again.cooling_down) == (0, 1)
+    assert len(out.sent) == 1
+    assert count(session, AlertSent) == 1
+
+
+def test_cooldown_expires_after_14_days(session):
+    make_rep(session, "de", ["DE"])
+    make_account(session, "acme", "DE", 80)
+    out = Outbox()
+    send_daily_alerts(session, send=out, today=TODAY)
+    assert send_daily_alerts(session, send=out, today=TODAY + timedelta(days=13)).sent == 0
+    assert send_daily_alerts(session, send=out, today=TODAY + timedelta(days=14)).sent == 1
+    assert len(out.sent) == 2
+
+
+def test_below_threshold_is_skipped(session):
+    make_rep(session, "de", ["DE"])
+    make_account(session, "weak", "DE", 59)
+    out = Outbox()
+    summary = send_daily_alerts(session, send=out, today=TODAY)
+    assert (summary.considered, out.sent) == (0, [])
+
+
+def test_routes_by_country_with_global_fallback(session):
+    make_rep(session, "de", ["DE"])
+    make_rep(session, "nl", ["NL"])
+    make_rep(session, "glob", [])
+    make_account(session, "a-de", "DE", 90)
+    make_account(session, "a-nl", "NL", 89)
+    make_account(session, "a-none", None, 88)
+    make_account(session, "a-us", "US", 87)
+    out = Outbox()
+    send_daily_alerts(session, send=out, today=TODAY)
+    routed = {text.split(" today")[0]: chat for text, chat in out.sent}
+    assert routed == {
+        "Call a-de": "chat-de",
+        "Call a-nl": "chat-nl",
+        "Call a-none": "chat-glob",
+        "Call a-us": "chat-glob",
+    }
+
+
+def test_out_of_office_rep_is_skipped(session):
+    make_rep(session, "de", ["DE"], ooo=TODAY)
+    make_rep(session, "glob", [])
+    make_account(session, "acme", "DE", 90)
+    out = Outbox()
+    send_daily_alerts(session, send=out, today=TODAY)
+    assert out.sent[0][1] == "chat-glob"
+
+
+def test_failed_send_is_not_recorded_and_is_retried(session):
+    make_rep(session, "de", ["DE"])
+    make_account(session, "acme", "DE", 80)
+    out = Outbox(ok=False)
+    first = send_daily_alerts(session, send=out, today=TODAY)
+    assert (first.sent, first.failed) == (0, 1)
+    assert count(session, AlertSent) == 0
+    out.ok = True
+    second = send_daily_alerts(session, send=out, today=TODAY)
+    assert second.sent == 1
+    assert count(session, AlertSent) == 1
+    assert len(out.sent) == 2
+
+
+def test_dry_run_writes_and_sends_nothing(session):
+    make_rep(session, "de", ["DE"])
+    make_account(session, "acme", "DE", 80)
+    out = Outbox()
+    summary = send_daily_alerts(session, send=out, today=TODAY, dry_run=True)
+    assert out.sent == []
+    assert (summary.sent, len(summary.preview)) == (0, 1)
+    assert count(session, AlertSent) == 0
+    assert count(session, OutreachEvent) == 0
+
+
+def test_message_content_and_fake_rep_label(session):
+    make_rep(session, "Anna", ["DE"], chat=None)
+    make_account(session, "Acme GmbH", "DE", 78, url="https://jobs.example/1")
+    out = Outbox()
+    send_daily_alerts(session, send=out, today=TODAY)
+    text, chat = out.sent[0]
+    assert chat is None
+    expected = "[for Anna] Call Acme GmbH today: mentions TISAX, hiring a security role. Score 78."
+    assert text.startswith(expected)
+    assert "Job post: https://jobs.example/1" in text
+
+
+def test_assignment_and_event_are_recorded(session):
+    rep = make_rep(session, "de", ["DE"])
+    acc = make_account(session, "acme", "DE", 80)
+    send_daily_alerts(session, send=Outbox(), today=TODAY)
+    session.refresh(acc)
+    assert acc.assigned_rep_id == rep.id
+    event = session.scalars(select(OutreachEvent)).one()
+    assert (event.type, event.payload["score"]) == ("alert", 80)
+
+
+def test_existing_assignment_is_kept_while_rep_is_available(session):
+    make_rep(session, "a", ["DE"])
+    rep_b = make_rep(session, "b", ["DE"])
+    make_account(session, "acme", "DE", 80, assigned=rep_b.id)
+    out = Outbox()
+    send_daily_alerts(session, send=out, today=TODAY)
+    assert out.sent[0][1] == "chat-b"
+
+
+def test_no_reps_configured(session):
+    make_account(session, "acme", "DE", 80)
+    out = Outbox()
+    summary = send_daily_alerts(session, send=out, today=TODAY)
+    assert (summary.sent, out.sent) == (0, [])

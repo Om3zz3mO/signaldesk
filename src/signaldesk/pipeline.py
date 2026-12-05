@@ -10,6 +10,7 @@ from sqlalchemy.orm import Session
 from signaldesk.db.models import FailedRecord, PipelineRun, Signal
 from signaldesk.ingest.base import JobPost
 from signaldesk.transform.dedupe import resolve_account
+from signaldesk.transform.geo import guess_country
 from signaldesk.transform.signals import extract_signals, make_dedupe_key
 
 log = logging.getLogger(__name__)
@@ -33,7 +34,12 @@ def _process(session: Session, post: JobPost, only_with_signals: bool) -> int:
     signals = extract_signals(post.title, post.description)
     if not signals and only_with_signals:
         return 0
-    account, _ = resolve_account(session, post.company_name, source=post.source)
+    account, _ = resolve_account(
+        session,
+        post.company_name,
+        source=post.source,
+        country=guess_country(post.location),
+    )
     inserted = 0
     for s in signals:
         key = make_dedupe_key(post.source, post.external_id, s.type)

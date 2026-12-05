@@ -1,6 +1,7 @@
 from datetime import date, datetime
 
 from sqlalchemy import (
+    JSON,
     Boolean,
     CheckConstraint,
     Date,
@@ -28,8 +29,12 @@ class Rep(Base):
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     name: Mapped[str] = mapped_column(String(120))
     telegram_chat_id: Mapped[str | None] = mapped_column(String(64))
-    countries: Mapped[list[str]] = mapped_column(ARRAY(String(2)), server_default="{}")
-    languages: Mapped[list[str]] = mapped_column(ARRAY(String(5)), server_default="{}")
+    countries: Mapped[list[str]] = mapped_column(
+        ARRAY(String(2)).with_variant(JSON(), "sqlite"), server_default="{}"
+    )
+    languages: Mapped[list[str]] = mapped_column(
+        ARRAY(String(5)).with_variant(JSON(), "sqlite"), server_default="{}"
+    )
     capacity: Mapped[int] = mapped_column(Integer, server_default="5")
     ooo_until: Mapped[date | None] = mapped_column(Date)
 

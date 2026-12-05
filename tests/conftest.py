@@ -7,9 +7,12 @@ from sqlalchemy.orm import Session
 from signaldesk.db.models import (
     Account,
     AccountAlias,
+    AlertSent,
     Base,
     FailedRecord,
+    OutreachEvent,
     PipelineRun,
+    Rep,
     Score,
     Signal,
 )
@@ -23,7 +26,10 @@ def _jsonb_as_json(type_, compiler, **kw):
 @pytest.fixture
 def session():
     engine = create_engine("sqlite://")
-    models = (Account, AccountAlias, Signal, PipelineRun, FailedRecord, Score)
+    models = (
+        Account, AccountAlias, Signal, PipelineRun, FailedRecord, Score,
+        Rep, AlertSent, OutreachEvent,
+    )
     Base.metadata.create_all(engine, tables=[m.__table__ for m in models])
     with Session(engine) as s:
         yield s

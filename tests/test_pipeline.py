@@ -71,3 +71,15 @@ def test_source_error_marks_run_failed_but_keeps_progress(session):
     assert run.status == "failed"
     assert "boom" in run.error
     assert counts(session)[2] == 3  # post 1's three signals were saved
+
+def test_country_is_guessed_from_location(session):
+    located = JobPost(
+        source="arbeitnow",
+        external_id="9",
+        company_name="Zurich Cyber AG",
+        title="Security Lead",
+        description="TISAX",
+        location="Zürich, Schweiz",
+    )
+    run_pipeline(session, [located], source="arbeitnow")
+    assert session.scalar(select(Account.country)) == "CH"
