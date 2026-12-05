@@ -25,7 +25,7 @@ def types(title: str, description: str = "") -> set[str]:
         ("IT-Sicherheitsbeauftragter", "security_role"),
         ("Security Lead (m/w/d)", "security_role"),
         ("Senior Security Engineer", "security_role"),
-        ("Hilfe bei der ISO-Zertifizierung", "certification"),
+        ("Vorbereitung auf die TISAX-Zertifizierung", "certification"),
         ("Zertifizierung nach ISO 27001", "certification"),
     ],
 )
@@ -42,6 +42,7 @@ def test_detects_signal(text, expected):
         "Zertifizierung als Fachinformatiker",
         "social 2 days",
         "Freundliches Team, Obstkorb, Homeoffice",
+        "The path to ISO 9001 certification",
         "",
     ],
 )
@@ -66,3 +67,7 @@ def test_dedupe_key_is_stable_and_distinct():
     assert a == make_dedupe_key("arbeitnow", "job-1", "tisax")
     assert a != make_dedupe_key("arbeitnow", "job-1", "soc2")
     assert len(a) <= 128
+
+def test_security_role_only_counts_in_title():
+    assert "security_role" not in types("Backend Developer", "Work with the CISO daily")
+    assert "security_role" in types("Security Engineer", "")

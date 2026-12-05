@@ -7,8 +7,10 @@ from signaldesk.ingest.base import BaseIngester, JobPost
 
 
 def _clean(text: str) -> str:
-    text = re.sub(r"<[^>]+>", " ", text or "")
-    return re.sub(r"\s+", " ", html.unescape(text)).strip()
+    text = html.unescape(text or "")
+    text = re.sub(r"<[^>]+>", " ", text)
+    text = html.unescape(text)
+    return re.sub(r"\s+", " ", text).strip()
 
 
 class ArbeitnowIngester(BaseIngester):
