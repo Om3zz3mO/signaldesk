@@ -217,6 +217,25 @@ tempCodeRunnerFile.py
 # Marimo
 marimo/_static/
 marimo/_lsp/
+
+
+# Environment variables and secrets
+.env
+kaggle.json
+
+# Virtual environments
+.venv/
+
+# Data files
+data/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Ruff cache
+.ruff_cache/
+
 __marimo__/
 
 # Streamlit
