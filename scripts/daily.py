@@ -3,6 +3,7 @@ import sys
 
 from sqlalchemy.orm import Session
 
+from signaldesk.alerts.dispatch import send_daily_alerts
 from signaldesk.alerts.telegram import send_telegram
 from signaldesk.crm.salesforce import SalesforceClient
 from signaldesk.crm.sync import sync_accounts
@@ -26,13 +27,17 @@ def main() -> int:
             new_scores = score_all(session)
             sync = sync_accounts(session, SalesforceClient.from_env())
             sync_status, synced = sync.status, sync.rows_out
+            alerts = send_daily_alerts(session)
+            alerts_sent, alerts_failed = alerts.sent, alerts.failed
     except Exception:
         log.exception("daily run failed")
         return 1  # the workflow's failure step sends the Telegram alert
 
     log.info(
-        "daily run done: ingest=%s posts=%s new_signals=%s new_scores=%s sync=%s synced=%s",
+        "daily run done: ingest=%s posts=%s new_signals=%s new_scores=%s sync=%s synced=%s "
+        "alerts=%s alerts_failed=%s",
         ingest_status, posts, new_signals, new_scores, sync_status, synced,
+        alerts_sent, alerts_failed,
     )
     if posts == 0:
         log.error("source returned no posts; treating this as a failure")
