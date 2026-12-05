@@ -114,6 +114,7 @@ class OutreachEvent(Base):
     type: Mapped[str] = mapped_column(String(50))
     payload: Mapped[dict] = mapped_column(JSONB, server_default="{}")
     created_at: Mapped[datetime] = mapped_column(TZ, server_default=func.now())
+    dedupe_key: Mapped[str | None] = mapped_column(String(128), unique=True)
 
 
 class AlertSent(Base):
