@@ -20,7 +20,7 @@ print("token OK")
 
 r = httpx.get(
     f"{base}/services/data/v62.0/query",
-    params={"q": "SELECT Id, Name, SignalDesk_Id__c FROM Account LIMIT 3"},
+    params={"q": "SELECT COUNT() FROM Account WHERE SignalDesk_Id__c != null"},
     headers={"Authorization": f"Bearer {token['access_token']}"},
 )
 body = r.json() if r.status_code == 200 else {}

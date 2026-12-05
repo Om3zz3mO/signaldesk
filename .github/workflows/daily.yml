@@ -28,6 +28,9 @@ jobs:
           DATABASE_URL: ${{ inputs.simulate_failure && 'postgresql://broken:broken@invalid.invalid/db' || secrets.DATABASE_URL }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          SF_INSTANCE_URL: ${{ secrets.SF_INSTANCE_URL }}
+          SF_CLIENT_ID: ${{ secrets.SF_CLIENT_ID }}
+          SF_CLIENT_SECRET: ${{ secrets.SF_CLIENT_SECRET }}
         run: python scripts/daily.py
       - name: Alert on failure
         if: failure()

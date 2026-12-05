@@ -4,6 +4,8 @@ import sys
 from sqlalchemy.orm import Session
 
 from signaldesk.alerts.telegram import send_telegram
+from signaldesk.crm.salesforce import SalesforceClient
+from signaldesk.crm.sync import sync_accounts
 from signaldesk.db.session import make_engine
 from signaldesk.ingest.arbeitnow import ArbeitnowIngester
 from signaldesk.logging_config import setup_logging
@@ -18,26 +20,30 @@ def main() -> int:
     log.info("daily run starting")
     try:
         with Session(make_engine()) as session:
-            run = run_pipeline(
-                session, ArbeitnowIngester().fetch(max_pages=5), source="arbeitnow"
-            )
-            status, posts, new_signals = run.status, run.rows_in, run.rows_out
+            posts_iter = ArbeitnowIngester().fetch(max_pages=5)
+            run = run_pipeline(session, posts_iter, source="arbeitnow")
+            ingest_status, posts, new_signals = run.status, run.rows_in, run.rows_out
             new_scores = score_all(session)
+            sync = sync_accounts(session, SalesforceClient.from_env())
+            sync_status, synced = sync.status, sync.rows_out
     except Exception:
         log.exception("daily run failed")
         return 1  # the workflow's failure step sends the Telegram alert
 
     log.info(
-        "daily run done: status=%s posts=%s new_signals=%s new_scores=%s",
-        status, posts, new_signals, new_scores,
+        "daily run done: ingest=%s posts=%s new_signals=%s new_scores=%s sync=%s synced=%s",
+        ingest_status, posts, new_signals, new_scores, sync_status, synced,
     )
     if posts == 0:
         log.error("source returned no posts; treating this as a failure")
         return 1
-    if status == "partial":
+    if sync_status == "failed":
+        log.error("CRM sync failed completely")
+        return 1
+    if "partial" in (ingest_status, sync_status):
         send_telegram(
-            f"SignalDesk warning: some posts failed to process (run {run_id}). "
-            "Check the failed_records table."
+            f"SignalDesk warning: some records failed (ingest={ingest_status}, "
+            f"sync={sync_status}, run {run_id}). Check the failed_records table."
         )
     return 0
 
