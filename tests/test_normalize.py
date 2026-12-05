@@ -1,4 +1,5 @@
 import pytest
+
 from signaldesk.transform.normalize import account_key, normalize_domain, normalize_name
 
 
