@@ -4,7 +4,15 @@ from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.ext.compiler import compiles
 from sqlalchemy.orm import Session
 
-from signaldesk.db.models import Account, AccountAlias, Base, FailedRecord, PipelineRun, Signal
+from signaldesk.db.models import (
+    Account,
+    AccountAlias,
+    Base,
+    FailedRecord,
+    PipelineRun,
+    Score,
+    Signal,
+)
 
 
 @compiles(JSONB, "sqlite")
@@ -15,7 +23,7 @@ def _jsonb_as_json(type_, compiler, **kw):
 @pytest.fixture
 def session():
     engine = create_engine("sqlite://")
-    models = (Account, AccountAlias, Signal, PipelineRun, FailedRecord)
+    models = (Account, AccountAlias, Signal, PipelineRun, FailedRecord, Score)
     Base.metadata.create_all(engine, tables=[m.__table__ for m in models])
     with Session(engine) as s:
         yield s
