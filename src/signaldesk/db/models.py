@@ -47,6 +47,8 @@ class Account(Base):
     industry: Mapped[str | None] = mapped_column(String(120))
     crm_type: Mapped[str | None] = mapped_column(String(20))
     crm_id: Mapped[str | None] = mapped_column(String(64))
+    crm_hash: Mapped[str | None] = mapped_column(String(64))
+    crm_synced_at: Mapped[datetime | None] = mapped_column(TZ)
     assigned_rep_id: Mapped[int | None] = mapped_column(ForeignKey("reps.id"))
     first_seen: Mapped[datetime] = mapped_column(TZ, server_default=func.now())
     last_seen: Mapped[datetime] = mapped_column(TZ, server_default=func.now())
