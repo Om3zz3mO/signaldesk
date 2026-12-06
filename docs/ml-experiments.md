@@ -19,3 +19,17 @@
 - Missed posts were security-adjacent roles with no named standard (IAM, MDM, SOC, audit).
 - No TISAX mentions appeared in the snapshot, so this source says little about that standard.
 - Rules stay frozen. Any change tuned on this gold set must be reported as such.
+
+## Run 1: Qwen2.5-3B-Instruct, prompt v1 (frozen, written from the labelling guide)
+| Definition | Precision (95% CI) | Recall (95% CI) |
+|---|---|---|
+| Strict | 32% (9-64%) | 38% (11-67%) |
+| Inclusive | 64% (42-89%) | 35% (22-55%) |
+
+- 0 parse errors in 400 posts. Intervals are bootstrap intervals; rules intervals are Wilson
+  intervals, so overlaps are not an exact comparison.
+- The model was conservative: it labelled 19 of 29 maybe posts as none and found 5 of 13 strong posts.
+- It never predicted vendor (0 of 9). It called 4 vendors strong.
+- It named the right standards exactly on 2 of 13 strong posts (overlap on 8).
+- Result: this model and prompt do not beat keyword rules v1 as a detector. The prompt includes
+  "choose none when torn", which may push it conservative. Any prompt change is tuned on the gold set.
