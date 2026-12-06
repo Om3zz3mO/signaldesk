@@ -93,3 +93,24 @@ Strict: rules 0.99, Qwen 0.99, ICP and regression 0.93 (13 strong posts: noise-l
 - By language: the advantage appears only in English (AUC 0.93 vs 0.77, 32 positives). German,
   French and Dutch have 3-4 positives each, so transfer to them is untested.
 - Limits: 13 strong posts, one snapshot, one labeller, weak labels with unknown noise.
+
+## Run 5: hybrid (rules v1 + top 5% of unflagged posts by zero-shot ICP similarity)
+Declared before seeing results; the similarity cut-off comes from the unflagged posts themselves,
+not from HN (the calibration failure in Run 4). Depth 3% and 10% are exploratory.
+
+| Inclusive | Precision (95% CI) | Recall (95% CI) |
+|---|---|---|
+| Rules v1 only | 83% (71-95%) | 53% (39-75%) |
+| Rules + top 5% ICP | 38% (27-52%) | 65% (48-86%) |
+
+- Tier 2 picked 18 of 359 unflagged gold posts: 16 labelled none, 2 maybe, 0 strong. In the
+  1,397-post snapshot that is about 68 extra posts, of which about 8 are real.
+- Costs about 45 points of precision for about 12 points of recall (intervals overlap).
+- Strict recall "100%" has a degenerate bootstrap interval (no strong post is unflagged); the
+  Wilson interval from the rules baseline (48-100%) is the honest one.
+- Decision: not shipping the embedding tier. It would add a torch dependency to the daily job
+  for a net loss in precision. Rules remain the production detector.
+- What the ML track found: embeddings and an LLM both rank strong+maybe posts better than keyword
+  rules (AUC 0.89-0.92 vs 0.76), but turning a ranking into a good cut-off fails without labelled
+  data from the real source. The vendor class was never predicted, so the blocklist stays.
+- Future work: a second Arbeitnow snapshot as an independent test set before any further tuning.
