@@ -65,3 +65,12 @@
 - No clearly invented quotes seen. Misses were truncated (parser capped evidence at 300 chars),
   stitched from several list items or sentences, or lightly reworded.
 - Design consequence: only show a model quote to a rep after verifying it against the post.
+
+## Run 3: Qwen2.5-7B (4-bit), frozen prompt v1, on 742 Hacker News posts (training pool)
+- Pool: 12 monthly "Who is hiring" threads, 3,299 top-level posts, 1,894 after keeping only the
+  newest post per company, 8 dropped because the company is in the gold set, 742 selected
+  (371 broad security/compliance wording + 371 random). Mostly English.
+- Weak labels: none 677, maybe 52, strong 11, vendor 2, parse errors 0.
+- No gold labels exist for HN, so these labels are unverified. On the Arbeitnow gold set the same
+  model had 54% inclusive precision, so a large share of the 63 positives are probably wrong.
+- Only 11 strong examples: a strict classifier is not feasible. Target is the inclusive label.
