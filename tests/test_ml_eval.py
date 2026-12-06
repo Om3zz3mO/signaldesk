@@ -6,8 +6,10 @@ from signaldesk.ml_eval import (
     bootstrap_auc_ap,
     choose_c,
     cv_probabilities,
+    hybrid_predictions,
     rule_post_score,
     score_report,
+    top_fraction_threshold,
     weighted_auc_ap,
 )
 
@@ -83,3 +85,25 @@ def test_choose_c_returns_a_candidate_and_scores_all():
     best, results = choose_c(x, y, cs=(0.01, 1.0))
     assert best in (0.01, 1.0)
     assert set(results) == {0.01, 1.0}
+
+def test_top_fraction_threshold_selects_that_share():
+    scores = np.arange(100, dtype=float)
+    threshold = top_fraction_threshold(scores, 0.05)
+    assert (scores > threshold).sum() == 5
+
+
+def test_hybrid_flags_rule_hits_plus_top_unflagged():
+    ids = ["f1", "f2"] + [f"u{i}" for i in range(1, 9)]
+    flagged = [True, True] + [False] * 8
+    scores = [0.0, 100.0] + [float(i) for i in range(1, 9)]
+    labels, tier2, threshold = hybrid_predictions(ids, flagged, scores, fraction=0.25)
+    assert threshold == pytest.approx(6.25)  # computed from the unflagged scores only
+    assert tier2.tolist() == [False] * 8 + [True, True]
+    assert {j for j, label in labels.items() if label == "strong"} == {"f1", "f2", "u7", "u8"}
+
+
+def test_hybrid_with_no_unflagged_posts_adds_nothing():
+    labels, tier2, threshold = hybrid_predictions(["a", "b"], [True, True], [1.0, 2.0])
+    assert not tier2.any()
+    assert threshold == float("inf")
+    assert set(labels.values()) == {"strong"}

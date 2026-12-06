@@ -97,3 +97,26 @@ def score_report(y, scores, weights, strata, n_boot=1000):
         "ap_ci": ap_ci,
         "prevalence": float(np.sum(weights * y) / np.sum(weights)),
     }
+
+def top_fraction_threshold(scores, fraction: float) -> float:
+    """The score above which the top `fraction` of `scores` lie."""
+    values = np.asarray(scores, dtype=float)
+    if values.size == 0:
+        return float("inf")
+    return float(np.quantile(values, 1.0 - fraction))
+
+
+def hybrid_predictions(ids, flagged, scores, fraction: float = 0.05):
+    """Tier 1: rule-flagged posts. Tier 2: the top `fraction` of the UNflagged posts by score.
+
+    Returns (job_id -> 'strong' or 'none', boolean array of tier-2 picks, score threshold).
+    """
+    flagged_arr = np.asarray(flagged, dtype=bool)
+    score_arr = np.asarray(scores, dtype=float)
+    threshold = top_fraction_threshold(score_arr[~flagged_arr], fraction)
+    tier2 = (~flagged_arr) & (score_arr > threshold)
+    labels = {
+        job_id: "strong" if is_flagged or picked else "none"
+        for job_id, is_flagged, picked in zip(ids, flagged_arr, tier2, strict=True)
+    }
+    return labels, tier2, threshold
