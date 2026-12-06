@@ -17,12 +17,12 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest", "ruff", "respx", "openpyxl"]
+dev = ["pytest", "ruff", "respx", "openpyxl", "numpy", "scikit-learn"]
 
 [tool.ruff]
 line-length = 100
 src = ["src"]
-extend-exclude = ["migrations"]
+extend-exclude = ["migrations", "notebooks"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]
