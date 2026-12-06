@@ -74,3 +74,22 @@
 - No gold labels exist for HN, so these labels are unverified. On the Arbeitnow gold set the same
   model had 54% inclusive precision, so a large share of the 63 positives are probably wrong.
 - Only 11 strong examples: a strict classifier is not feasible. Target is the inclusive label.
+
+## Run 4: e5-small embeddings (ICP similarity, logistic regression on HN weak labels)
+Features: multilingual-e5-small, mean over up to 8 chunks per post, plus best-chunk similarity to
+3 ICP descriptions (written before any gold results). Regression: C chosen by cross-validation
+on the 742 HN posts only (cv AP 0.46 vs 0.08 random). Gold labels used only to test.
+
+Weighted ranking quality on the gold set, inclusive definition (AUC, 95% bootstrap CI):
+rules 0.76 (0.69-0.87) | Qwen 7B 0.89 (0.81-0.96) | ICP best of 3 0.89 (0.83-0.93)
+| ICP iso27001_midmarket 0.90 (0.83-0.95) | e5 + logistic regression 0.92 (0.89-0.95).
+Strict: rules 0.99, Qwen 0.99, ICP and regression 0.93 (13 strong posts: noise-level differences).
+
+- Embeddings rank better than keyword rules for strong+maybe, but zero-shot ICP matching is
+  about as good as the trained classifier, so training on 63 noisy weak labels added little.
+- Threshold chosen on HN transferred badly: it flags about 1 in 4 unflagged posts. Inclusive
+  precision 20-23% (recall 68-83%) vs rules 83% (53%). Ranking is good, calibration is not:
+  the HN pool is enriched for security wording. No threshold was tuned on the gold set.
+- By language: the advantage appears only in English (AUC 0.93 vs 0.77, 32 positives). German,
+  French and Dutch have 3-4 positives each, so transfer to them is untested.
+- Limits: 13 strong posts, one snapshot, one labeller, weak labels with unknown noise.

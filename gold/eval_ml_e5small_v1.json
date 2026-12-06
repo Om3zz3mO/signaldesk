@@ -1,0 +1,324 @@
+{
+  "by_language": {
+    "de": {
+      "e5 + logistic regression": null,
+      "positives": 3,
+      "posts": 93,
+      "rules (post score)": null
+    },
+    "en": {
+      "e5 + logistic regression": 0.9255,
+      "positives": 32,
+      "posts": 238,
+      "rules (post score)": 0.7671
+    },
+    "fr": {
+      "e5 + logistic regression": null,
+      "positives": 4,
+      "posts": 33,
+      "rules (post score)": null
+    },
+    "nl": {
+      "e5 + logistic regression": null,
+      "positives": 3,
+      "posts": 34,
+      "rules (post score)": null
+    },
+    "other": {
+      "e5 + logistic regression": null,
+      "positives": 0,
+      "posts": 2,
+      "rules (post score)": null
+    }
+  },
+  "gold_prevalence": {
+    "inclusive": 0.046,
+    "strict": 0.0093
+  },
+  "hn_pool": {
+    "posts": 742,
+    "weak_positives": 63
+  },
+  "logistic_regression": {
+    "c": 0.003,
+    "cv_average_precision": {
+      "0.001": 0.446,
+      "0.003": 0.4558,
+      "0.01": 0.4491,
+      "0.03": 0.4337,
+      "0.1": 0.4187,
+      "0.3": 0.4093,
+      "1.0": 0.4051
+    }
+  },
+  "operating_points": {
+    "ICP best of 3": {
+      "inclusive": {
+        "gold_positives": 42,
+        "labeled": 400,
+        "precision": 0.2296,
+        "precision_ci": [
+          0.1425,
+          0.3357
+        ],
+        "predicted_positives": 68,
+        "recall": 0.6799,
+        "recall_ci": [
+          0.4895,
+          0.8389
+        ]
+      },
+      "strict": {
+        "gold_positives": 13,
+        "labeled": 400,
+        "precision": 0.0578,
+        "precision_ci": [
+          0.029,
+          0.0926
+        ],
+        "predicted_positives": 68,
+        "recall": 0.8462,
+        "recall_ci": [
+          0.6,
+          1.0
+        ]
+      },
+      "threshold": 0.8276
+    },
+    "e5 + logistic regression": {
+      "inclusive": {
+        "gold_positives": 42,
+        "labeled": 400,
+        "precision": 0.1952,
+        "precision_ci": [
+          0.1274,
+          0.2716
+        ],
+        "predicted_positives": 96,
+        "recall": 0.8322,
+        "recall_ci": [
+          0.6748,
+          0.9399
+        ]
+      },
+      "strict": {
+        "gold_positives": 13,
+        "labeled": 400,
+        "precision": 0.0402,
+        "precision_ci": [
+          0.0207,
+          0.0653
+        ],
+        "predicted_positives": 96,
+        "recall": 0.8462,
+        "recall_ci": [
+          0.625,
+          1.0
+        ]
+      },
+      "threshold": 0.5336
+    }
+  },
+  "ranking": {
+    "ICP best of 3": {
+      "inclusive": {
+        "ap": 0.3513,
+        "ap_ci": [
+          0.2335,
+          0.5205
+        ],
+        "auc": 0.8906,
+        "auc_ci": [
+          0.8327,
+          0.9328
+        ],
+        "prevalence": 0.046
+      },
+      "strict": {
+        "ap": 0.4922,
+        "ap_ci": [
+          0.2357,
+          0.7428
+        ],
+        "auc": 0.9263,
+        "auc_ci": [
+          0.8077,
+          0.9928
+        ],
+        "prevalence": 0.0093
+      }
+    },
+    "ICP iso27001_midmarket": {
+      "inclusive": {
+        "ap": 0.3912,
+        "ap_ci": [
+          0.2462,
+          0.5845
+        ],
+        "auc": 0.8994,
+        "auc_ci": [
+          0.8281,
+          0.9465
+        ],
+        "prevalence": 0.046
+      },
+      "strict": {
+        "ap": 0.3098,
+        "ap_ci": [
+          0.1316,
+          0.6194
+        ],
+        "auc": 0.9365,
+        "auc_ci": [
+          0.8422,
+          0.9882
+        ],
+        "prevalence": 0.0093
+      }
+    },
+    "ICP soc2_saas": {
+      "inclusive": {
+        "ap": 0.2963,
+        "ap_ci": [
+          0.2168,
+          0.4172
+        ],
+        "auc": 0.8281,
+        "auc_ci": [
+          0.7665,
+          0.8859
+        ],
+        "prevalence": 0.046
+      },
+      "strict": {
+        "ap": 0.6258,
+        "ap_ci": [
+          0.3525,
+          0.8533
+        ],
+        "auc": 0.933,
+        "auc_ci": [
+          0.8299,
+          0.9968
+        ],
+        "prevalence": 0.0093
+      }
+    },
+    "ICP tisax_automotive": {
+      "inclusive": {
+        "ap": 0.1738,
+        "ap_ci": [
+          0.0965,
+          0.3411
+        ],
+        "auc": 0.7413,
+        "auc_ci": [
+          0.6729,
+          0.8132
+        ],
+        "prevalence": 0.046
+      },
+      "strict": {
+        "ap": 0.0443,
+        "ap_ci": [
+          0.0152,
+          0.2027
+        ],
+        "auc": 0.7272,
+        "auc_ci": [
+          0.5461,
+          0.8726
+        ],
+        "prevalence": 0.0093
+      }
+    },
+    "Qwen 7B (ordinal)": {
+      "inclusive": {
+        "ap": 0.5439,
+        "ap_ci": [
+          0.3984,
+          0.7084
+        ],
+        "auc": 0.8901,
+        "auc_ci": [
+          0.8072,
+          0.9602
+        ],
+        "prevalence": 0.046
+      },
+      "strict": {
+        "ap": 0.3232,
+        "ap_ci": [
+          0.1645,
+          0.5199
+        ],
+        "auc": 0.9882,
+        "auc_ci": [
+          0.9794,
+          0.9942
+        ],
+        "prevalence": 0.0093
+      }
+    },
+    "e5 + logistic regression": {
+      "inclusive": {
+        "ap": 0.4052,
+        "ap_ci": [
+          0.2442,
+          0.606
+        ],
+        "auc": 0.924,
+        "auc_ci": [
+          0.8862,
+          0.9544
+        ],
+        "prevalence": 0.046
+      },
+      "strict": {
+        "ap": 0.1232,
+        "ap_ci": [
+          0.0618,
+          0.3383
+        ],
+        "auc": 0.933,
+        "auc_ci": [
+          0.8751,
+          0.9796
+        ],
+        "prevalence": 0.0093
+      }
+    },
+    "rules (post score)": {
+      "inclusive": {
+        "ap": 0.4394,
+        "ap_ci": [
+          0.3168,
+          0.6358
+        ],
+        "auc": 0.7616,
+        "auc_ci": [
+          0.6895,
+          0.8744
+        ],
+        "prevalence": 0.046
+      },
+      "strict": {
+        "ap": 0.4842,
+        "ap_ci": [
+          0.3071,
+          0.7194
+        ],
+        "auc": 0.9946,
+        "auc_ci": [
+          0.9911,
+          0.9974
+        ],
+        "prevalence": 0.0093
+      }
+    }
+  },
+  "thresholds_from_hn": {
+    "icp_best_of_3": 0.8276,
+    "logistic_regression": 0.5336
+  }
+}
