@@ -1,0 +1,401 @@
+job_id,label,standard,language,notes,strict,inclusive
+arbeitnow:business-development-manager-deutschschweiz-100-zurich-139493,none,,de,,0,0
+arbeitnow:corporate-security-engineer-london-491130,maybe,ISO 27001,en,Corporate security role; ISO 27001 appears in the experience requirements.,0,1
+arbeitnow:remote-senior-new-business-manager-suisse-romande-saas-iot-genf-482689,none,,fr,,0,0
+arbeitnow:junior-software-engineer-london-175754,none,,en,,0,0
+arbeitnow:founders-associate-berlin-147778,none,,en,,0,0
+arbeitnow:developpeur-python-django-f-h-nantes-221496,none,,fr,,0,0
+arbeitnow:staff-security-vulnerability-management-engineer-387646,strong,ISO 27001; SOC 2,en,Owns vulnerability programme and compliance evidence for SOC 2/ISO 27001.,1,1
+arbeitnow:account-executive-ai-data-solutions-paris-83477,none,,en,,0,0
+arbeitnow:business-developer-b2b-sales-ops-freelance-berlin-39537,none,,fr,,0,0
+arbeitnow:teamleiter-demand-planning-tk-industrie-visbek-331624,none,,de,,0,0
+arbeitnow:key-account-manager-paris-84686,none,,fr,,0,0
+arbeitnow:privacy-expert-all-genders-munich-26797,vendor,,de,Compliance/privacy platform serving business customers.,0,0
+arbeitnow:sales-manager-im-aussendienst-100-remote-stuttgart-318231,none,,de,,0,0
+arbeitnow:software-engineer-agentic-systems-united-kingdom-158652,none,,en,,0,0
+arbeitnow:consultant-in-public-sector-zurich-23920,none,,en,,0,0
+arbeitnow:senior-sales-manager-tech-scale-up-mwd-genf-391093,none,,de,,0,0
+arbeitnow:director-systematic-coo-office-london-138093,none,,en,,0,0
+arbeitnow:paris-strategic-client-partner-269252,none,,en,,0,0
+arbeitnow:data-scientist-zurich-444246,none,,en,,0,0
+arbeitnow:senior-software-engineer-ai-infrastructure-london-276219,none,,en,,0,0
+arbeitnow:senior-social-art-director-london-437916,none,,en,,0,0
+arbeitnow:marketing-manager-paris-52268,none,,en,,0,0
+arbeitnow:support-engineer-last-mile-delivery-lille-upline-nord-139490,none,,fr,,0,0
+arbeitnow:mobile-device-management-unified-endpoint-management-ops-engineer-lille-btwin-village-nord-paris-paris-79738,maybe,,fr,MDM role includes device security and compliance responsibilities; no named framework.,0,1
+arbeitnow:strategic-customer-success-manager-dach-remote-germany-392678,none,,en,,0,0
+arbeitnow:personalberater-in-im-bauhaupt-und-baunebengewerbe-oensingen-133595,none,,de,,0,0
+arbeitnow:it-supporter-im-gesundheitswesen-76083-lucerne-45785,none,,de,,0,0
+arbeitnow:scientific-director-london-436663,none,,en,,0,0
+arbeitnow:projektleiterin-tiefbau-60-100-kusnacht-346362,none,,de,,0,0
+arbeitnow:senior-recruitment-analyst-zurich-318077,none,,en,,0,0
+arbeitnow:remote-non-operational-nominee-director-chalkhouse-green-212767,none,,en,,0,0
+arbeitnow:graduate-recruitment-analyst-rotterdam-437813,none,,en,,0,0
+arbeitnow:senior-account-manager-mytutor-london-39325,none,,en,,0,0
+arbeitnow:member-of-technical-staff-platform-security-zurich-467285,strong,ISO 27001,en,Turns the company's ISO 27001 commitment into operational controls.,1,1
+arbeitnow:senior-projectmanager-oisterwijk-128861,none,,nl,,0,0
+arbeitnow:karriereschritt-fur-bilanzbuchhalter-senior-accountant-digitalisierung-der-finanzprozesse-bielefeld-23602,none,,de,,0,0
+arbeitnow:security-lead-remote-germany-454682,maybe,,en,First dedicated security hire; broad security programme ownership.,0,1
+arbeitnow:legal-counsel-adtech-transactions-paris-259717,none,,en,,0,0
+arbeitnow:principal-product-security-engineer-amsterdam-nl-470446,maybe,,en,Product security ownership; no named compliance framework.,0,1
+arbeitnow:ai-systems-architect-munich-323170,none,,en,,0,0
+arbeitnow:senior-java-developer-in-saas-startup-berlin-210706,none,,en,,0,0
+arbeitnow:global-e-commerce-and-retail-lead-hamburg-23191,none,,en,,0,0
+arbeitnow:senior-security-engineer-london-366625,maybe,ISO 27001; SOC 2,en,First dedicated security hire; audit support is described and frameworks are experience requirements.,0,1
+arbeitnow:senior-influencer-marketing-manager-us-market-berlin-159172,none,,en,,0,0
+arbeitnow:senior-key-account-manager-saas-munchen-10954,none,,de,,0,0
+arbeitnow:senior-manager-medical-excellence-international-zug-381206,none,,en,,0,0
+arbeitnow:devops-engineer-munich-184513,strong,ISO 27001; other,en,Owns technical security/compliance and prepares for certification; BSI C5 also mentioned.,1,1
+arbeitnow:key-account-manager-ausrichtung-vertrieb-cologne-155679,none,,de,,0,0
+arbeitnow:algorithm-architect-eindhoven-327168,none,,en,,0,0
+arbeitnow:data-analyst-logistics-berlin-150656,none,,en,,0,0
+arbeitnow:ingenieur-mecatronique-paris-335347,none,,fr,,0,0
+arbeitnow:senior-sales-manager-technischer-vertrieb-burghausen-14044,none,,de,,0,0
+arbeitnow:senior-java-developer-performance-focused-zurich-94441,none,,en,,0,0
+arbeitnow:devops-engineer-enschede-129972,none,,nl,,0,0
+arbeitnow:fullstack-engineer-investigator-tools-united-kingdom-europe-39716,none,,en,,0,0
+arbeitnow:senior-sales-executive-mwd-100-remote-de-saas-iot-proptech-hamburg-84612,none,,de,,0,0
+arbeitnow:ict-system-engineer-developer-80-100-zug-454906,none,,de,,0,0
+arbeitnow:werkstudent-bad-salzungen-83704,none,,other,Description unavailable; no substantive job text to assess.,0,0
+arbeitnow:senior-accountant-d365-digitalisation-expert-hildesheim-247366,none,,de,,0,0
+arbeitnow:senior-azure-cloud-platform-architect-nuremberg-30062,none,,de,,0,0
+arbeitnow:senior-revenue-ops-paris-france-441784,none,,en,,0,0
+arbeitnow:werkstudent-hr-administration-1750eur-h-bad-homburg-vor-der-hohe-88744,none,,de,,0,0
+arbeitnow:architect-client-demos-key-accounts-korean-language-skills-a-plus-switzerland-359665,none,,en,,0,0
+arbeitnow:head-of-security-paris-443597,strong,ISO 27001; SOC 2,en,Leads the company's SOC 2/ISO 27001 certification strategy.,1,1
+arbeitnow:senior-product-manager-h-f-19905,none,,fr,,0,0
+arbeitnow:werkstudent-in-finanzbuchhaltung-schwerpunkt-forderungsmanagement-bochum-289873,none,,de,,0,0
+arbeitnow:senior-value-engineer-417664,none,,en,,0,0
+arbeitnow:head-of-supply-chain-berlin-231940,none,,en,,0,0
+arbeitnow:brand-marketing-lead-munich-16380,none,,en,,0,0
+arbeitnow:partner-technical-enablement-paris-37803,none,,en,,0,0
+arbeitnow:vp-infrastructure-lyon-179486,strong,ISO 27001; other,fr,ISO 27001 audit readiness is an explicit six-month milestone; SecNumCloud also mentioned.,1,1
+arbeitnow:senior-director-power-markets-policy-london-352489,none,,en,,0,0
+arbeitnow:entwicklungsingenieur-konstruktion-munich-166311,none,,de,,0,0
+arbeitnow:senior-projektplanung-epcmv-penzberg-450587,none,,de,,0,0
+arbeitnow:brand-retail-marketing-manager-dusseldorf-253702,none,,de,,0,0
+arbeitnow:it-solution-architect-bern-87085,none,,en,,0,0
+arbeitnow:strategic-account-executive-united-kingdom-179846,none,,en,,0,0
+arbeitnow:partner-sales-manager-berlin-440877,none,,de,,0,0
+arbeitnow:responsable-agence-interim-fh-metz-129657,none,,fr,,0,0
+arbeitnow:account-executive-uki-london-147521,none,,en,,0,0
+arbeitnow:enterprise-account-executive-london-421628,none,,en,,0,0
+arbeitnow:staff-software-engineer-ai-infrastructure-london-264373,none,,en,,0,0
+arbeitnow:staff-mechanical-engineer-paris-281865,none,,en,,0,0
+arbeitnow:senior-lead-customer-experience-berlin-247624,none,,de,,0,0
+arbeitnow:industriekaufmann-frau-quedlinburg-384985,none,,de,,0,0
+arbeitnow:lead-senior-planner-data-centre-norway-location-tbc-5016,none,,en,,0,0
+arbeitnow:senior-data-product-manager-control-london-435079,none,,en,,0,0
+arbeitnow:client-service-director-amsterdam-357223,none,,en,,0,0
+arbeitnow:account-solutions-architect-engaged-france-34171,none,,en,,0,0
+arbeitnow:software-engineer-frontend-zurich-349494,none,,en,,0,0
+arbeitnow:stage-werkvoorbereiding-en-uitvoering-civiel-infra-regio-alkmaar-398931,none,,nl,,0,0
+arbeitnow:praktikum-ma-buy-build-private-equity-ab-sofort-q1-2027-zurich-397659,none,,de,,0,0
+arbeitnow:kfz-technikerin-auch-fur-quereinsteigerinnen-campervans-koln-dusseldorf-dormagen-167671,none,,de,,0,0
+arbeitnow:sondeur-chef-dequipe-nancy-464313,none,,fr,,0,0
+arbeitnow:security-lead-remote-netherlands-222388,maybe,,en,First dedicated security hire; broad security programme ownership.,0,1
+arbeitnow:software-engineer-robotics-swarming-all-genders-munich-bavaria-421773,none,,en,,0,0
+arbeitnow:eid-anerkannter-psychotherapeutin-a-hybrid-region-winterthur-ostschweiz-40-100-45356,none,,de,,0,0
+arbeitnow:medior-consultant-health-technology-data-utrecht-344432,none,,nl,,0,0
+arbeitnow:ingenieur-electronique-h-f-nantes-35002,none,,fr,,0,0
+arbeitnow:senior-fpa-analyst-operations-berlin-103654,none,,en,,0,0
+arbeitnow:campaign-manager-berlin-414782,none,,en,,0,0
+arbeitnow:lead-solutions-architect-generative-ai-emea-emerging-dnb-amsterdam-228633,none,,en,,0,0
+arbeitnow:head-of-project-management-altendorf-109878,none,,de,,0,0
+arbeitnow:senior-field-application-engineer-quantum-detection-systems-geneva-60596,none,,en,,0,0
+arbeitnow:senior-mobile-engineer-bereal-paris-239903,none,,en,,0,0
+arbeitnow:principal-business-development-manager-emea-dach-bremen-206164,none,,en,,0,0
+arbeitnow:data-scientist-fund-business-zurich-184239,none,,en,,0,0
+arbeitnow:ingenieur-avant-vente-cvc-h-f-paris-129090,none,,fr,,0,0
+arbeitnow:associate-director-sports-entertainment-project-delivery-uk-london-245192,none,,en,,0,0
+arbeitnow:senior-msp-partnermanager-berlin-57183,none,,de,,0,0
+arbeitnow:field-application-engineer-paris-110938,none,,en,,0,0
+arbeitnow:senior-software-engineer-407699,none,,en,,0,0
+arbeitnow:senior-security-grc-manager-platform-london-198025,strong,ISO 27001; SOC 2; other,en,Leads SOC 2 readiness/audits and AI assurance; ISO/IEC 42001 mentioned.,1,1
+arbeitnow:senior-cloud-engineer-bristol-45702,none,,en,,0,0
+arbeitnow:director-talent-analytics-lyon-19371,none,,en,,0,0
+arbeitnow:remote-uk-nominee-director-easy-part-time-opportunity-chalkhouse-green-236974,none,,en,,0,0
+arbeitnow:founding-sales-development-representative-uki-london-232265,none,,en,,0,0
+arbeitnow:senior-modern-workplace-consultant-st-gallen-486128,vendor,,de,Provides customer-facing security and compliance consulting/implementation.,0,0
+arbeitnow:head-of-revenue-operations-london-126192,none,,en,,0,0
+arbeitnow:manager-data-excellence-global-client-solutions-london-267413,none,,en,,0,0
+arbeitnow:director-regulatory-compliance-emea-excl-uk-amsterdam-16818,maybe,other,en,Regulatory compliance leadership includes DORA readiness; not specifically an information-security role.,0,1
+arbeitnow:senior-it-administrator-bochum-370690,none,,de,,0,0
+arbeitnow:teamleider-senior-adviseur-omgevingsrecht-amsterdam-291104,none,,nl,,0,0
+arbeitnow:senior-product-designer-ai-team-amsterdam-294918,none,,en,,0,0
+arbeitnow:graduate-recruitment-analyst-manchester-390426,none,,en,,0,0
+arbeitnow:large-enterprise-account-executive-london-67662,none,,en,,0,0
+arbeitnow:alternance-assistante-de-copropriete-paris-493967,none,,fr,,0,0
+arbeitnow:consultant-enterprise-architecture-utrecht-176676,none,,nl,,0,0
+arbeitnow:senior-partner-manager-channels-central-emea-amsterdam-15473,none,,en,,0,0
+arbeitnow:senior-devops-engineer-80-100-bern-265842,strong,ISO 27001,de,Explicitly supports maintaining the client's ISO 27001 certification.,1,1
+arbeitnow:expert-financial-performance-value-creation-munchen-396414,none,,de,,0,0
+arbeitnow:kundenberater-in-aussendienst-fur-hubarbeitsbuhnen-80-100-zurich-409883,none,,de,,0,0
+arbeitnow:it-testmanagerin-efas-zurich-39934,none,,de,,0,0
+arbeitnow:ict-netzwerktechniker-elektroinstallateur-22186-contract-to-hire-70-80-thun-179902,none,,de,,0,0
+arbeitnow:senior-accountant-corporate-gl-accounting-305124,none,,en,,0,0
+arbeitnow:medical-lead-hybrid-london-301694,none,,en,,0,0
+arbeitnow:responsable-medical-radiologie-essais-cliniques-h-f-valbonne-267085,none,,fr,,0,0
+arbeitnow:senior-salesforce-developer-mendrisio-349867,none,,en,,0,0
+arbeitnow:senior-devops-engineer-berlin-393439,vendor,,de,Legal-compliance SaaS provider; classify as vendor under the guide.,0,0
+arbeitnow:performance-creative-strategist-london-114411,none,,en,,0,0
+arbeitnow:senior-new-business-manager-mwdsaas-iot-100-remote-deutschland-dusseldorf-279780,none,,de,,0,0
+arbeitnow:modele-photo-video-tiktok-reels-geneva-110551,none,,fr,,0,0
+arbeitnow:accounting-engineer-london-396077,none,,en,,0,0
+arbeitnow:business-development-representative-london-93269,none,,en,,0,0
+arbeitnow:product-owner-technical-ai-finance-london-215524,none,,en,,0,0
+arbeitnow:senior-cloud-automation-engineer-aws-azure-sydney-australia-444543,maybe,,en,"DevSecOps, security tooling and SIEM responsibilities; no named compliance framework.",0,1
+arbeitnow:forward-deployed-engineering-team-lead-edinburgh-352854,none,,en,,0,0
+arbeitnow:security-architektin-zurich-274578,maybe,ISO 27001; other,de,"Client-side security architecture project; ISO 27001, ISDS and IT-Grundschutz are mentioned.",0,1
+arbeitnow:senior-software-engineer-berlin-186219,vendor,,de,Legal-compliance SaaS provider; classify as vendor under the guide.,0,0
+arbeitnow:staff-software-engineer-ai-infrastructure-intelligence-personalisation-london-162404,none,,en,,0,0
+arbeitnow:content-manager-munich-379704,none,,en,,0,0
+arbeitnow:senior-security-engineer-platform-london-120734,maybe,ISO 27001; SOC 2; other,en,Security engineering supports audit/customer requirements; standards are listed as preferred experience.,0,1
+arbeitnow:director-data-strategy-uk-london-466301,none,,en,,0,0
+arbeitnow:security-lead-remote-france-439107,maybe,,en,First dedicated security hire; broad security programme ownership.,0,1
+arbeitnow:senior-machine-learning-engineer-ml-platform-paris-452091,none,,en,,0,0
+arbeitnow:ai-enablement-intern-dubendorf-70409,none,,en,,0,0
+arbeitnow:kfz-technikerin-auch-fur-quereinsteigerinnen-campervans-braunschweig-266559,none,,de,,0,0
+arbeitnow:data-management-consultant-senior-principal-director-utrecht-304474,none,,en,,0,0
+arbeitnow:eid-anerkannter-psychotherapeutin-a-hybrid-region-bern-40-100-55046,none,,de,,0,0
+arbeitnow:senior-product-manager-software-amsterdam-388180,none,,en,,0,0
+arbeitnow:data-analist-valuation-insights-tilburg-339226,none,,nl,,0,0
+arbeitnow:software-engineer-ii-ai-infrastructure-london-230864,none,,en,,0,0
+arbeitnow:junior-postsales-mitarbeiter-fachinformatiker-fur-systemintegration-bonn-445084,none,,de,,0,0
+arbeitnow:uk-nominee-director-part-time-remote-chalkhouse-green-220173,none,,en,,0,0
+arbeitnow:senior-fullstack-ai-engineer-berlin-186730,none,,de,,0,0
+arbeitnow:senior-paid-social-manager-meta-ads-100-remote-berlin-159988,none,,de,,0,0
+arbeitnow:ingenieur-logiciel-embarque-senior-f-h-paris-79808,none,,fr,,0,0
+arbeitnow:senior-identity-platform-engineer-berlin-372939,maybe,,en,IAM/identity-platform role with access-security responsibilities; no named compliance framework.,0,1
+arbeitnow:it-systemtechniker-miwid-bremen-340847,none,,de,,0,0
+arbeitnow:dc-senior-supply-chain-manager-all-genders-lisses-essonne-209509,none,,fr,,0,0
+arbeitnow:senior-cyber-security-manager-stuttgart-289080,maybe,ISO 27001; NIS2; other,de,Rail cybersecurity programme; ISO 27001/NIS2 and IEC 62443-related standards are mentioned.,0,1
+arbeitnow:senior-network-engineer-berlin-442141,none,,de,,0,0
+arbeitnow:sap-ewm-techno-functional-lead-all-genders-munich-212556,none,,de,,0,0
+arbeitnow:customer-director-sales-business-development-energie-logistiek-manufacturing-schiphol-rijk-4848,maybe,NIS2; other,nl,NIS2 and DORA are listed as preferred experience in a compliance-sensitive sales domain.,0,1
+arbeitnow:eid-anerkannter-psychotherapeutin-a-remote-von-der-schweiz-aus-40-100-194932,none,,de,,0,0
+arbeitnow:stage-chef-de-projet-evenementiel-paris-170426,none,,fr,,0,0
+arbeitnow:duales-studium-marketing-medien-social-media-produktentwicklung-horn-verlag-bad-schonborn-284597,none,,de,,0,0
+arbeitnow:gtm-sales-intern-berlin-131156,none,,en,,0,0
+arbeitnow:technisch-ontwikkelaar-werktuigbouwkunde-utrecht-325309,none,,nl,,0,0
+arbeitnow:governance-risk-compliance-lead-munich-14981,strong,ISO 27001; SOC 2,en,Builds the GRC function and takes SOC 2 from Type 1 toward Type 2.,1,1
+arbeitnow:director-of-talent-analytics-paris-87521,none,,en,,0,0
+arbeitnow:care-expert-france-anywhere-in-france-312257,none,,en,,0,0
+arbeitnow:security-engineer-amsterdam-220378,maybe,,en,First in-house security engineer; owns the security roadmap.,0,1
+arbeitnow:lead-solutions-architect-generative-ai-emea-emerging-dnb-64566,none,,en,,0,0
+arbeitnow:software-engineer-core-infrastructure-operations-platform-paris-france-202509,none,,en,,0,0
+arbeitnow:ingenieur-pedagogique-pour-le-deploiement-de-la-demarche-competence-et-le-pilotage-des-formations-f-h-compiegne-379295,none,,fr,,0,0
+arbeitnow:cloud-native-senior-architect-portworx-emea-munich-127978,none,,en,,0,0
+arbeitnow:senior-key-account-manager-saas-munchen-496734,none,,de,,0,0
+arbeitnow:werkstudent-talent-acquisition-berlin-175191,none,,de,,0,0
+arbeitnow:sales-engineer-key-account-manager-europe-france-united-kingdom-sweden-m-f-fontenay-aux-roses-381061,none,,en,,0,0
+arbeitnow:senior-it-cybersecurity-auditor-basel-232338,maybe,,en,IT/cybersecurity audit role for a financial-services environment.,0,1
+arbeitnow:risk-consultant-utrecht-488847,vendor,,nl,GRC consultancy delivering compliance scans and internal-audit support to clients.,0,0
+arbeitnow:remote-workforce-planning-expert-288669,none,,en,,0,0
+arbeitnow:senior-product-marketing-manager-ai-commerce-leicester-19784,none,,en,,0,0
+arbeitnow:senior-project-manager-amsterdam-268030,none,,en,,0,0
+arbeitnow:instructional-designer-customer-education-enablement-london-202779,none,,en,,0,0
+arbeitnow:senior-grafik-designer-project-coordinator-berlin-39100,none,,de,,0,0
+arbeitnow:product-manager-deployment-paris-283932,none,,en,,0,0
+arbeitnow:indomo-ai-marketing-transformation-internship-amsterdam-372518,none,,en,,0,0
+arbeitnow:product-engineer-ai-investing-london-247371,none,,en,,0,0
+arbeitnow:senior-implementation-consultant-london-426697,none,,en,,0,0
+arbeitnow:founders-associate-zurich-311874,none,,en,,0,0
+arbeitnow:quereinsteiger-personalberater-gesucht-hunenberg-vom-praktikum-zur-festanstellung-fr-10938,none,,de,,0,0
+arbeitnow:senior-network-engineer-london-77249,none,,en,,0,0
+arbeitnow:senior-product-designer-berlin-168848,none,,en,,0,0
+arbeitnow:remote-senior-sales-executive-mwd-software-as-a-service-439182,none,,de,,0,0
+arbeitnow:audit-internal-controls-ai-research-contributor-switzerland-357307,none,,en,,0,0
+arbeitnow:it-consultant-mit-der-ausrichtung-entwicklung-fur-erp-software-berlin-137614,none,,de,,0,0
+arbeitnow:lead-backend-engineer-engineering-manager-den-haag-1381,maybe,ISO 27001,nl,ISO 27001 environment is listed as a preferred skill.,0,1
+arbeitnow:senior-counsel-product-data-united-kingdom-449568,none,,en,,0,0
+arbeitnow:senior-fpa-analyst-berlin-73611,none,,en,,0,0
+arbeitnow:stage-civiele-techniek-infra-grote-landelijke-projecten-nederland-357615,none,,nl,,0,0
+arbeitnow:senior-recruitment-analyst-paris-148411,none,,en,,0,0
+arbeitnow:staff-security-architect-london-332482,maybe,,en,"Enterprise, cloud and AI security architecture role; no named compliance programme.",0,1
+arbeitnow:data-center-energy-analyst-london-102477,none,,en,,0,0
+arbeitnow:art-director-london-351614,none,,en,,0,0
+arbeitnow:projektleiter-bau-oder-industrie-bn173-basel-461473,none,,de,,0,0
+arbeitnow:people-operations-london-office-2868,none,,en,,0,0
+arbeitnow:freelance-ingenieur-electronique-h-f-nantes-69148,none,,fr,,0,0
+arbeitnow:operations-director-southern-europe-304864,none,,en,,0,0
+arbeitnow:group-retail-controller-basel-133694,none,,en,,0,0
+arbeitnow:compliance-cybersecurity-analyst-paris-494461,strong,ISO 27001; other,fr,"Runs the ISMS, risk register and audit preparation; HDS also mentioned.",1,1
+arbeitnow:sap-hcm-consultant-munich-4948,none,,de,,0,0
+arbeitnow:business-development-marketing-coordinator-munich-368355,none,,de,,0,0
+arbeitnow:freelance-ingenieur-logiciel-embarque-f-h-nantes-395682,none,,fr,,0,0
+arbeitnow:senior-commercial-controller-almere-158836,none,,nl,,0,0
+arbeitnow:engineering-manager-rotterdam-369818,none,,en,,0,0
+arbeitnow:lead-produktentwicklung-innovation-food-berlin-654,none,,de,,0,0
+arbeitnow:senior-information-security-officer-iso-utrecht-35234,vendor,,nl,Consultancy role supporting client information-security audits and certification.,0,0
+arbeitnow:abschlussarbeit-applied-ai-machine-learning-ai-agents-berlin-105175,none,,de,,0,0
+arbeitnow:social-media-manager-gottingen-415889,none,,de,,0,0
+arbeitnow:senior-application-security-engineer-paris-353911,maybe,,en,Application-security role; no named compliance programme.,0,1
+arbeitnow:senior-product-designer-berlin-49784,none,,en,,0,0
+arbeitnow:stage-chef-de-projet-business-intelligence-f-h-paris-318706,none,,fr,,0,0
+arbeitnow:senior-manager-commercial-sourcing-contracts-314512,none,,en,,0,0
+arbeitnow:senior-security-grc-engineer-76249,strong,ISO 27001; SOC 2,en,"Owns GRC framework, ISMS documentation, audit evidence and remediation.",1,1
+arbeitnow:head-of-business-applications-sap-kreuzlingen-442194,none,,de,,0,0
+arbeitnow:chief-information-security-officer-ciso-utrecht-3484,vendor,,nl,"Consultancy role delivering client CISO, ISO/NEN and audit support.",0,0
+arbeitnow:solution-architect-zurich-387594,none,,en,,0,0
+arbeitnow:senior-product-designer-post-booking-experience-rotterdam-295716,none,,en,,0,0
+arbeitnow:head-of-it-projektleitung-dusseldorf-297133,none,,de,,0,0
+arbeitnow:ai-software-developer-m-w-d-bonn-54745,none,,de,,0,0
+arbeitnow:senior-director-product-management-london-26902,none,,en,,0,0
+arbeitnow:product-manager-ai-finance-london-46475,none,,en,,0,0
+arbeitnow:director-of-robotics-performance-eu-stuttgart-276012,none,,en,,0,0
+arbeitnow:leiterin-angebotsmanagement-80-stansstad-436591,none,,de,,0,0
+arbeitnow:founding-account-executive-dach-germany-473239,vendor,,en,Financial-services compliance platform sold to business customers.,0,0
+arbeitnow:produkt-manager-saas-hamburg-202507,none,,de,,0,0
+arbeitnow:hpc-compute-infrastructure-engineer-eindhoven-24286,none,,en,,0,0
+arbeitnow:ingenieure-iam-iga-sailpoint-iiq-paris-lille-paris-paris-94184,maybe,,fr,IAM/IGA engineer defines security requirements and access architecture.,0,1
+arbeitnow:head-of-talent-munich-457258,none,,en,,0,0
+arbeitnow:meewerkstage-civiele-techniek-infra-botlek-rotterdam-467860,none,,nl,,0,0
+arbeitnow:senior-recruitment-analyst-amsterdam-265146,none,,en,,0,0
+arbeitnow:bdr-talent-programme-amsterdam-470774,none,,en,,0,0
+arbeitnow:staff-qualification-engineer-bristol-188186,none,,en,,0,0
+arbeitnow:data-analyst-london-57281,none,,en,,0,0
+arbeitnow:augsburg-junior-standortleitung-99444,none,,de,,0,0
+arbeitnow:pre-sales-consultant-datacenter-bochum-56727,none,,de,,0,0
+arbeitnow:senior-financial-analyst-229685,none,,en,,0,0
+arbeitnow:c2-optronic-system-intern-paris-135822,none,,en,,0,0
+arbeitnow:senior-product-marketing-manager-berlin-3083,none,,en,,0,0
+arbeitnow:sondeur-chef-dequipe-f-h-montpellier-12547,none,,fr,,0,0
+arbeitnow:einsatzplaner-lager-und-fulfillment-garching-bei-munchen-378428,none,,de,,0,0
+arbeitnow:robotics-solution-engineer-switzerland-139889,none,,other,Description only links to an external job page; insufficient detail to verify a signal.,0,0
+arbeitnow:director-product-physical-amsterdam-253097,none,,en,,0,0
+arbeitnow:cloud-and-platform-engineer-zurich-468842,none,,en,,0,0
+arbeitnow:field-marketing-manager-france-104523,none,,en,,0,0
+arbeitnow:senior-consultant-manager-health-utrecht-377598,none,,nl,,0,0
+arbeitnow:ontwerper-gww-utrecht-132540,none,,nl,,0,0
+arbeitnow:software-engineer-239699,none,,en,,0,0
+arbeitnow:software-architect-eindhoven-299830,none,,en,,0,0
+arbeitnow:security-engineer-incident-management-london-293968,maybe,,en,Security incident-management role; no named compliance framework.,0,1
+arbeitnow:remote-integration-engineer-emea-131240,none,,en,,0,0
+arbeitnow:remote-senior-data-scientist-research-eu-uk-berlin-48522,none,,en,,0,0
+arbeitnow:senior-solutions-architect-security-specialist-111482,none,,en,,0,0
+arbeitnow:ausbildung-fachinformatiker-fur-systemintegration-haselunne-125060,none,,de,,0,0
+arbeitnow:digital-senior-product-manager-supply-pricing-lille-upline-nord-389532,none,,fr,,0,0
+arbeitnow:manager-data-ai-utrecht-479440,none,,nl,,0,0
+arbeitnow:it-engineer-amsterdam-370255,strong,ISO 27001; SOC 2,en,Works with Security to maintain the company's ISO 27001 and SOC 2 compliance.,1,1
+arbeitnow:engineering-manager-business-technology-466637,none,,en,,0,0
+arbeitnow:lead-dev-android-kotlin-nantes-f-h-171245,none,,fr,,0,0
+arbeitnow:abteilungsleiterin-100-i-metro-boutique-mall-of-switzerland-ebikon-124006,none,,de,,0,0
+arbeitnow:stage-performance-marketing-f-h-paris-237984,none,,fr,,0,0
+arbeitnow:senior-business-development-specialist-munich-279122,none,,en,,0,0
+arbeitnow:meewerkstage-stedenbouw-utrecht-181531,none,,nl,,0,0
+arbeitnow:senior-research-scientist-optical-technology-zurich-114287,none,,en,,0,0
+arbeitnow:projektleiter-gebaudetechnik-sanitar-heizung-fr-wohlen-68649,none,,de,,0,0
+arbeitnow:principal-security-architect-498006,maybe,,en,Principal security architecture role spanning security teams; no named compliance programme.,0,1
+arbeitnow:senior-site-reliability-engineer-united-kingdom-347009,none,,en,,0,0
+arbeitnow:mlops-engineer-moorgate-378732,none,,en,,0,0
+arbeitnow:senior-security-grc-engineer-316663,strong,ISO 27001; SOC 2,en,"Owns GRC framework, ISMS documentation, audit evidence and remediation.",1,1
+arbeitnow:open-sollicitatie-afstudeerstage-amsterdam-128098,none,,nl,,0,0
+arbeitnow:solutions-architect-customerlake-paris-247883,none,,en,,0,0
+arbeitnow:freelance-ingenieur-automaticien-f-h-nantes-309124,none,,fr,,0,0
+arbeitnow:remote-senior-solutions-architect-nl-474938,none,,en,,0,0
+arbeitnow:ml-engineering-intern-llm-research-development-amsterdam-119069,none,,en,,0,0
+arbeitnow:remote-software-test-engineer-bern-58095,none,,de,,0,0
+arbeitnow:automation-engineer-schiphol-rijk-90397,none,,en,,0,0
+arbeitnow:senior-scrum-master-iam-bizdevops-plattformteam-refnr-48465-bern-339119,none,,de,,0,0
+arbeitnow:mbo-meewerkstage-weg-en-waterbouw-utrecht-367742,none,,nl,,0,0
+arbeitnow:meewerkstage-interne-communicatie-utrecht-299193,none,,nl,,0,0
+arbeitnow:senior-crm-lifecycle-consultant-108814,none,,en,,0,0
+arbeitnow:talent-acquisition-partner-amsterdam-netherlands-406244,none,,en,,0,0
+arbeitnow:senior-value-engineer-supply-chain-paris-329746,none,,en,,0,0
+arbeitnow:it-support-specialist-2nd-level-munich-408071,none,,de,,0,0
+arbeitnow:devops-engineer-ii-arcgis-location-services-edinburgh-487892,none,,en,,0,0
+arbeitnow:product-manager-uk-london-hybrid-146782,none,,en,,0,0
+arbeitnow:rd-project-team-lead-impfstoffentwicklung-berlin-483163,none,,de,,0,0
+arbeitnow:developer-advocate-toqan-prosus-ai-platform-amsterdam-258461,none,,en,,0,0
+arbeitnow:senior-manager-store-promotions-strategy-london-163417,none,,en,,0,0
+arbeitnow:account-executive-paris-171130,none,,en,,0,0
+arbeitnow:data-engineer-analyst-218518,none,,en,,0,0
+arbeitnow:chief-of-staff-berlin-224562,none,,en,,0,0
+arbeitnow:talent-acquisition-cdi-paris-theodo-268299,none,,fr,,0,0
+arbeitnow:software-tester-in-banking-und-payments-leipzig-168285,none,,de,,0,0
+arbeitnow:account-executive-uk-london-128817,none,,en,,0,0
+arbeitnow:senior-manager-revenue-operations-dashos-emea-london-142449,none,,en,,0,0
+arbeitnow:design-release-engineer-lausanne-50928,none,,en,,0,0
+arbeitnow:senior-account-strategist-london-322315,none,,en,,0,0
+arbeitnow:ai-data-engineer-6-to-12-months-contract-veldhoven-482975,none,,en,,0,0
+arbeitnow:platform-product-manager-geneva-268266,none,,en,,0,0
+arbeitnow:data-science-sr-manager-principal-utrecht-104277,none,,en,,0,0
+arbeitnow:commercial-specialist-moorgate-324153,none,,en,,0,0
+arbeitnow:manager-customer-success-london-182828,none,,en,,0,0
+arbeitnow:it-support-specialist-microsoft-environment-zurich-219579,vendor,,en,Professional-services firm sells audit and advisory services to businesses.,0,0
+arbeitnow:robotics-platform-software-engineer-munich-bavaria-184347,none,,en,,0,0
+arbeitnow:saas-senior-sales-executive-firmenwagen-uncapped-bonus-impact-mwd-deutschlandweit-371282,none,,de,,0,0
+arbeitnow:mechanical-engineer-zurich-1038,none,,en,,0,0
+arbeitnow:security-operations-manager-paris-263653,maybe,,en,Security operations leadership; no named compliance framework.,0,1
+arbeitnow:praktikum-go-to-market-strategy-product-strategy-berlin-388887,none,,de,,0,0
+arbeitnow:it-director-amsterdam-130517,maybe,,en,IT Director implements security controls and maintains evidence/remediation plans.,0,1
+arbeitnow:stage-consultante-junior-communication-corporate-janvier-2027-paris-paris-468505,none,,fr,,0,0
+arbeitnow:qualifizierungsingenieur-gmp-compliance-projektstandort-visp-77619,none,,de,,0,0
+arbeitnow:stage-ict-niveau-4-bol-amersfoort-258137,none,,nl,,0,0
+arbeitnow:director-of-talent-analytics-zurich-114592,none,,en,,0,0
+arbeitnow:senior-designer-london-293334,none,,en,,0,0
+arbeitnow:software-engineer-systems-integration-zurich-274873,none,,en,,0,0
+arbeitnow:senior-claimbehandelaar-schadeverzekeringen-utrecht-440645,none,,nl,,0,0
+arbeitnow:senior-backend-engineer-golang-business-account-berlin-404167,none,,en,,0,0
+arbeitnow:head-of-social-media-creative-director-munchen-341978,none,,de,,0,0
+arbeitnow:it-support-specialist-lausanne-381099,none,,en,,0,0
+arbeitnow:founders-associate-berlin-117323,none,,en,,0,0
+arbeitnow:senior-data-scientist-london-89670,none,,en,,0,0
+arbeitnow:remote-account-executive-commercial-east-germany-446792,none,,en,,0,0
+arbeitnow:cyber-security-manager-amsterdam-199298,maybe,,en,Cybersecurity management role; no named compliance framework.,0,1
+arbeitnow:software-engineer-byg-london-416371,none,,en,,0,0
+arbeitnow:engineering-leader-london-hybrid-57930,maybe,SOC 2; other,en,"Engineering role must address enterprise compliance requirements, including SOC 2.",0,1
+arbeitnow:werkstudent-arbeitssicherheit-umweltmanagement-digitalisierung-bexbach-74302,none,,de,,0,0
+arbeitnow:partner-solutions-engineer-southern-europe-479474,none,,en,,0,0
+arbeitnow:director-of-talent-analytics-berlin-190749,none,,en,,0,0
+arbeitnow:filialleiter-gerne-quereinsteiger-mannheim-146621,none,,de,,0,0
+arbeitnow:junior-sales-executive-logo-licensing-dach-hamburg-452210,none,,en,,0,0
+arbeitnow:enterprise-account-executive-uki-london-244194,none,,en,,0,0
+arbeitnow:financial-accountant-leeds-233386,none,,en,,0,0
+arbeitnow:talent-partner-paris-118990,none,,en,,0,0
+arbeitnow:event-marketing-manager-zurich-424043,none,,en,,0,0
+arbeitnow:senior-applied-scientist-efficient-llm-inference-model-optimization-zurich-132228,none,,en,,0,0
+arbeitnow:legal-intern-corporate-and-ma-6-months-paris-161471,none,,en,,0,0
+arbeitnow:senior-mechanical-engineer-zurich-100-215040,none,,en,,0,0
+arbeitnow:full-stack-engineer-credit-compass-london-255929,none,,en,,0,0
+arbeitnow:senior-project-lead-operations-manager-german-required-munich-17608,none,,en,,0,0
+arbeitnow:elektroniker-dreischicht-fur-unser-rechenzentrum-hanau-257535,none,,de,,0,0
+arbeitnow:systems-ai-engineer-oberhaching-495679,none,,de,,0,0
+arbeitnow:growth-marketing-revenue-operations-manager-ai-automation-paris-paris-447074,none,,en,,0,0
+arbeitnow:junior-steuerfachangestellte-steuerberatungs-assistenz-berlin-64967,none,,de,,0,0
+arbeitnow:meewerk-en-afstudeerstage-technische-bedrijfskunde-veghel-390528,none,,nl,,0,0
+arbeitnow:systeembeheerder-almere-179868,maybe,ISO 27001; other,nl,IT operations role contributes technical measures aligned with ISO 27001 and NEN 7510.,0,1
+arbeitnow:engineering-manager-rotterdam-443716,none,,en,,0,0
+arbeitnow:global-gxp-qms-training-management-basel-168560,none,,en,,0,0
+arbeitnow:remote-senior-product-manager-payments-finion-pay-328576,none,,en,,0,0
+arbeitnow:senior-verkoopadviseur-s-hertogenbosch-283697,none,,nl,,0,0
+arbeitnow:senior-radiochemist-geneva-364627,none,,en,,0,0
+arbeitnow:solutions-engineer-pre-and-post-sales-smb-london-31719,none,,en,,0,0
+arbeitnow:computer-vision-engineer-vio-lausanne-324598,none,,en,,0,0
+arbeitnow:brand-director-s-hertogenbosch-56385,none,,nl,,0,0
+arbeitnow:emea-head-of-marketing-london-265736,maybe,ISO 27001; SOC 2; other,en,Certifications appear in the company boilerplate rather than the role responsibilities.,0,1
+arbeitnow:ingenieur-logiciel-embarque-h-f-nantes-97429,none,,fr,,0,0
+arbeitnow:senior-test-engineer-groningen-290073,none,,nl,,0,0
+arbeitnow:software-engineer-ii-ai-infrastructure-intelligence-personalisation-london-123055,none,,en,,0,0
+arbeitnow:head-of-product-zurich-358825,none,,en,,0,0
+arbeitnow:product-marketeer-ai-saas-zurich-421851,none,,en,,0,0
+arbeitnow:senior-business-systems-integration-engineer-sydney-australia-49452,maybe,ISO 27001; other,en,ISO 27001/27701 data-handling controls are included in the role's required knowledge.,0,1
+arbeitnow:stage-online-marketing-search-s-hertogenbosch-157319,none,,nl,,0,0
+arbeitnow:solution-architect-rotterdam-41499,none,,nl,,0,0
+arbeitnow:senior-sales-executive-mwd-100-remote-de-saas-iot-proptech-leipzig-165485,none,,de,,0,0
+arbeitnow:service-desk-mitarbeiter-in-zurich-104246,none,,de,,0,0
+arbeitnow:senior-sales-executive-mwd-100-remote-de-saas-iot-proptech-leipzig-342757,none,,de,,0,0
+arbeitnow:remote-senior-sales-development-representative-netherlands-123964,none,,en,,0,0
+arbeitnow:projectleider-data-ai-utrecht-98036,none,,nl,,0,0
+arbeitnow:customer-support-working-student-the-hague-306207,none,,en,,0,0
+arbeitnow:software-engineer-security-and-compliance-london-201019,strong,ISO 27001; SOC 2,en,"Owns engineering controls, evidence collection and certification/audit work.",1,1
+arbeitnow:full-stack-software-engineer-produktentwicklung-kundenbetreuung-porza-42868,none,,de,,0,0
+arbeitnow:senior-enterprise-lead-key-accounts-london-209136,none,,en,,0,0
+arbeitnow:quality-assurance-engineer-all-genders-munich-bavaria-210785,none,,en,,0,0
+arbeitnow:campaign-operations-specialist-france-451101,none,,en,,0,0
+arbeitnow:network-architect-gouda-219728,none,,nl,,0,0
+arbeitnow:kfz-technikerin-auch-fur-quereinsteigerinnen-campervans-berlin-berlin-236705,none,,de,,0,0
+arbeitnow:collections-recoveries-advisor-london-251107,none,,en,,0,0
+arbeitnow:msc-phd-ai-research-intern-llms-causal-inference-decision-making-amsterdam-35099,none,,en,,0,0
+arbeitnow:account-executive-enterprise-142887,none,,en,,0,0
