@@ -1,4 +1,5 @@
 import math
+import random
 from collections import Counter
 
 Z = 1.96
@@ -94,3 +95,102 @@ def signal_breakdown(labels: list[dict], key: dict[str, dict]) -> dict[str, dict
             entry["strict"] += int(row["strict"])
             entry["inclusive"] += int(row["inclusive"])
     return stats
+
+def _prediction_positive(label: str, definition: str) -> bool:
+    if definition == "strict":
+        return label == "strong"
+    if definition == "inclusive":
+        return label in ("strong", "maybe")
+    raise ValueError(f"unknown definition: {definition!r}")
+
+
+def _weighted_precision_recall(rows, weights):
+    tp = fp = fn = 0.0
+    for stratum, gold, pred in rows:
+        weight = weights[stratum]
+        if gold and pred:
+            tp += weight
+        elif pred:
+            fp += weight
+        elif gold:
+            fn += weight
+    return _ratio(tp, tp + fp), _ratio(tp, tp + fn)
+
+
+def _interval(values: list[float]) -> tuple[float, float] | None:
+    if not values:
+        return None
+    ordered = sorted(values)
+    last = len(ordered) - 1
+    return ordered[int(0.025 * last)], ordered[int(0.975 * last)]
+
+
+def evaluate_predictions(labels, preds, key, sampling, definition, n_boot=2000, seed=7):
+    """Weighted precision and recall of a model's labels against the gold labels.
+
+    preds maps job_id to the model's label. 'parse_error' counts as a negative prediction.
+    Intervals come from a bootstrap that resamples within each stratum.
+    """
+    weights = {}
+    for stratum in ("flagged", "unflagged"):
+        sampled = sampling[f"sampled_{stratum}"]
+        weights[stratum] = sampling[f"{stratum}_total"] / sampled if sampled else 0.0
+    groups: dict[str, list[tuple[str, bool, bool]]] = {"flagged": [], "unflagged": []}
+    for row in labels:
+        job_id = row["job_id"]
+        if job_id not in preds:
+            continue
+        stratum = key[job_id]["stratum"]
+        gold = _is_positive(row, definition)
+        pred = _prediction_positive(preds[job_id], definition)
+        groups[stratum].append((stratum, gold, pred))
+
+    rows = [r for group in groups.values() for r in group]
+    precision, recall = _weighted_precision_recall(rows, weights)
+
+    rng = random.Random(seed)
+    precisions: list[float] = []
+    recalls: list[float] = []
+    for _ in range(n_boot):
+        sample = [r for g in groups.values() if g for r in rng.choices(g, k=len(g))]
+        p, r = _weighted_precision_recall(sample, weights)
+        if p is not None:
+            precisions.append(p)
+        if r is not None:
+            recalls.append(r)
+    return {
+        "labeled": len(rows),
+        "gold_positives": sum(1 for r in rows if r[1]),
+        "predicted_positives": sum(1 for r in rows if r[2]),
+        "precision": precision,
+        "recall": recall,
+        "precision_ci": _interval(precisions),
+        "recall_ci": _interval(recalls),
+    }
+
+
+def confusion(labels, preds) -> dict[tuple[str, str], int]:
+    """Counts of (your label, model label). Unweighted: it describes the 400 posts as labelled."""
+    counts: Counter = Counter()
+    for row in labels:
+        if row["job_id"] in preds:
+            counts[(row["label"], preds[row["job_id"]])] += 1
+    return dict(counts)
+
+
+def _split_standards(text) -> set[str]:
+    return {s.strip() for s in (text or "").split(";") if s.strip()}
+
+
+def standard_agreement(labels, pred_standards) -> dict[str, int]:
+    """Among posts you labelled strong: how often the model names the same standards."""
+    posts = exact = overlap = 0
+    for row in labels:
+        if row["label"] != "strong" or row["job_id"] not in pred_standards:
+            continue
+        gold = _split_standards(row.get("standard"))
+        pred = _split_standards(pred_standards[row["job_id"]])
+        posts += 1
+        exact += gold == pred
+        overlap += bool(gold & pred) or (not gold and not pred)
+    return {"strong_posts": posts, "exact_match": exact, "overlap": overlap}
