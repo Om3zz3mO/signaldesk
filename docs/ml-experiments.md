@@ -33,3 +33,29 @@
 - It named the right standards exactly on 2 of 13 strong posts (overlap on 8).
 - Result: this model and prompt do not beat keyword rules v1 as a detector. The prompt includes
   "choose none when torn", which may push it conservative. Any prompt change is tuned on the gold set.
+
+## Run 2: Qwen2.5-7B-Instruct (4-bit), same frozen prompt v1
+| Definition | Precision (95% CI) | Recall (95% CI) |
+|---|---|---|
+| Strict | 36% (18-56%) | 85% (60-100%) |
+| Inclusive | 54% (38-71%) | 80% (64-95%) |
+
+- 1 parse error in 400. Intervals are bootstrap intervals; rules intervals are Wilson.
+- It found 11 of 13 strong posts (2 as maybe) and 22 of 29 maybe posts.
+- Standard naming: exact match on 8 of 13 strong posts, overlap on all 13.
+- Inclusive precision is lower than the rules because 10 posts labelled none were called maybe;
+  all are unflagged, so each carries a sampling weight of about 3.8.
+- Vendors: never predicted. 6 of 9 vendors were labelled strong. The hand-written blocklist
+  still has to do that job, and 4 of its entries came from reading gold labels.
+- Evidence quotes: 45 of 52 found verbatim (a floor, since shortened quotes count as misses).
+- 11 of 29 maybe posts were called strong: either the model is generous or the strong/maybe
+  line in the gold labels is unstable. A consistency recheck would tell.
+- Reading: complementary to the rules. More recall, less precision. Only 13 strong posts, so
+  strict-column differences are within noise.
+
+## Comparison so far
+| | Rules v1 | Qwen 3B | Qwen 7B |
+|---|---|---|---|
+| Inclusive precision | 83% | 64% | 54% |
+| Inclusive recall | 53% | 35% | 80% |
+| Strict recall | 100% | 38% | 85% |

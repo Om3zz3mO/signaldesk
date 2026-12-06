@@ -1,0 +1,62 @@
+{
+  "confusion": {
+    "maybe": {
+      "maybe": 11,
+      "none": 6,
+      "parse_error": 1,
+      "strong": 11
+    },
+    "none": {
+      "maybe": 10,
+      "none": 339
+    },
+    "strong": {
+      "maybe": 2,
+      "strong": 11
+    },
+    "vendor": {
+      "maybe": 1,
+      "none": 2,
+      "strong": 6
+    }
+  },
+  "metrics": {
+    "inclusive": {
+      "gold_positives": 42,
+      "labeled": 400,
+      "precision": 0.5357,
+      "precision_ci": [
+        0.376,
+        0.7111
+      ],
+      "predicted_positives": 52,
+      "recall": 0.8045,
+      "recall_ci": [
+        0.6377,
+        0.9495
+      ]
+    },
+    "strict": {
+      "gold_positives": 13,
+      "labeled": 400,
+      "precision": 0.3574,
+      "precision_ci": [
+        0.18,
+        0.56
+      ],
+      "predicted_positives": 28,
+      "recall": 0.8462,
+      "recall_ci": [
+        0.6,
+        1.0
+      ]
+    }
+  },
+  "parse_errors": 1,
+  "predictions": 400,
+  "standard_agreement": {
+    "exact_match": 8,
+    "overlap": 13,
+    "strong_posts": 13
+  }
+}
