@@ -17,7 +17,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest", "ruff", "respx"]
+dev = ["pytest", "ruff", "respx", "openpyxl"]
 
 [tool.ruff]
 line-length = 100

@@ -1,0 +1,13 @@
+{
+  "total_posts": 1397,
+  "flagged_total": 41,
+  "unflagged_total": 1356,
+  "sampled_flagged": 41,
+  "sampled_unflagged": 359,
+  "target": 400,
+  "flagged_cap": 100,
+  "seed": 42,
+  "rules_version": "v1",
+  "source": "arbeitnow",
+  "exported_at": "2026-12-06T05:42:38+00:00"
+}
