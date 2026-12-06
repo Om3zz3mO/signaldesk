@@ -12,6 +12,8 @@ dependencies = [
   "rapidfuzz",
   "pydantic-settings",
   "faker",
+  "fastapi",
+  "uvicorn",
 ]
 
 [project.optional-dependencies]
