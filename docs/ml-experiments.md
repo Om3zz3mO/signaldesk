@@ -59,3 +59,9 @@
 | Inclusive precision | 83% | 64% | 54% |
 | Inclusive recall | 53% | 35% | 80% |
 | Strict recall | 100% | 38% | 85% |
+
+## Evidence quotes (punctuation-insensitive check; "..." splits a quote into fragments)
+- 7B: 46 of 52 exact, 6 missing. 3B: 36 of 43 exact, 5 close, 2 missing.
+- No clearly invented quotes seen. Misses were truncated (parser capped evidence at 300 chars),
+  stitched from several list items or sentences, or lightly reworded.
+- Design consequence: only show a model quote to a rep after verifying it against the post.
