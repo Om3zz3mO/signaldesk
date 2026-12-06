@@ -29,6 +29,7 @@ EU = DACH | {
 VENDORS = {
     "kertos", "securance advisory", "secfix", "vanta", "drata", "sprinto",
     "thoropass", "scytale", "ig and h",
+    "condukt", "forvis mazars", "stackworks", "sustaind",
 }
 
 RECENCY_DAYS = 30

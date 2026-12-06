@@ -125,3 +125,14 @@ def test_build_record_uses_alert_style_reasons(session):
     acme = make(session, "acme", 80)
     score = session.scalars(select(Score)).one()
     assert build_record(acme, score).reasons == "mentions TISAX"
+
+
+def test_score_dropping_to_zero_still_reaches_an_already_synced_account(session):
+    acme = make(session, "acme", 80)
+    crm = FakeCRM()
+    sync_accounts(session, crm)
+    session.add(Score(account_id=acme.id, score=0, rules_version="v1", reasons=[]))
+    session.commit()
+    run = sync_accounts(session, crm)
+    assert (run.rows_in, run.rows_out) == (1, 1)
+    assert crm.accounts["id-acme"]["score"] == 0

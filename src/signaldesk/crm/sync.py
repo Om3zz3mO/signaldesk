@@ -72,7 +72,8 @@ def sync_accounts(
     status = "success"
     try:
         for account, score in latest_scores(session):
-            if score.score < min_score:
+            already_synced = bool(account.crm_id and account.crm_type == crm.name)
+            if score.score < min_score and not already_synced:
                 continue
             rec = build_record(account, score)
             digest = record_hash(rec)

@@ -1,0 +1,93 @@
+{
+  "flagged_label_counts": {
+    "maybe": 21,
+    "strong": 13,
+    "vendor": 7
+  },
+  "metrics": {
+    "inclusive": {
+      "flagged_labeled": 41,
+      "flagged_positives": 34,
+      "fn_estimate": 30.2173,
+      "precision": 0.8293,
+      "precision_ci": [
+        0.6874,
+        0.9147
+      ],
+      "prevalence": 0.046,
+      "recall": 0.5295,
+      "recall_ci": [
+        0.3664,
+        0.6887
+      ],
+      "tp_estimate": 34.0,
+      "unflagged_labeled": 359,
+      "unflagged_positives": 8
+    },
+    "strict": {
+      "flagged_labeled": 41,
+      "flagged_positives": 13,
+      "fn_estimate": 0.0,
+      "precision": 0.3171,
+      "precision_ci": [
+        0.1956,
+        0.4698
+      ],
+      "prevalence": 0.0093,
+      "recall": 1.0,
+      "recall_ci": [
+        0.4752,
+        1.0
+      ],
+      "tp_estimate": 13.0,
+      "unflagged_labeled": 359,
+      "unflagged_positives": 0
+    }
+  },
+  "per_signal": {
+    "certification": {
+      "flagged": 9,
+      "inclusive": 5,
+      "strict": 4
+    },
+    "isms": {
+      "flagged": 4,
+      "inclusive": 2,
+      "strict": 2
+    },
+    "iso27001": {
+      "flagged": 29,
+      "inclusive": 22,
+      "strict": 13
+    },
+    "nis2": {
+      "flagged": 5,
+      "inclusive": 2,
+      "strict": 0
+    },
+    "security_role": {
+      "flagged": 17,
+      "inclusive": 15,
+      "strict": 1
+    },
+    "soc2": {
+      "flagged": 13,
+      "inclusive": 13,
+      "strict": 9
+    }
+  },
+  "rules_version": "v1",
+  "sampling": {
+    "exported_at": "2026-12-06T05:42:38+00:00",
+    "flagged_cap": 100,
+    "flagged_total": 41,
+    "rules_version": "v1",
+    "sampled_flagged": 41,
+    "sampled_unflagged": 359,
+    "seed": 42,
+    "source": "arbeitnow",
+    "target": 400,
+    "total_posts": 1397,
+    "unflagged_total": 1356
+  }
+}
