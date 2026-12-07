@@ -1,0 +1,24 @@
+{
+  "confusion": {
+    "maybe": {
+      "maybe": 8,
+      "none": 1,
+      "strong": 3
+    },
+    "none": {
+      "none": 6
+    },
+    "strong": {
+      "strong": 10
+    },
+    "vendor": {
+      "vendor": 2
+    }
+  },
+  "exact": 26,
+  "inclusive_same": 29,
+  "n": 30,
+  "standards_compared": 21,
+  "standards_same": 18,
+  "strict_same": 27
+}

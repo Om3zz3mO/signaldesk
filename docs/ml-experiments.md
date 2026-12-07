@@ -114,3 +114,28 @@ not from HN (the calibration failure in Run 4). Depth 3% and 10% are exploratory
   rules (AUC 0.89-0.92 vs 0.76), but turning a ranking into a good cut-off fails without labelled
   data from the real source. The vendor class was never predicted, so the blocklist stays.
 - Future work: a second Arbeitnow snapshot as an independent test set before any further tuning.
+
+## Consistency recheck (30 posts relabelled blind from a shuffled sheet)
+Sample weighted to the hard cases: 10 strong, 12 maybe, 6 none, 2 vendor. A short gap since the
+first pass means memory may inflate agreement, so read this as an upper bound. One labeller.
+
+| First label | Same again | Moved |
+|---|---|---|
+| strong (10) | 10 | none |
+| maybe (12) | 8 | 3 to strong, 1 to none |
+| none (6) | 6 | none |
+| vendor (2) | 2 | none |
+
+- Exact agreement 26/30 (87%, Wilson 70-95%); strict 90%; inclusive 97%. Standards identical on
+  18 of 21 posts positive both times.
+- The strong/maybe boundary is the unstable part: 3 of 12 maybes became strong on the second
+  pass (about 25%, interval roughly 9-53%). Qwen 7B called 4 of the same 12 strong, and 11 of 29
+  maybes overall, so the model's extra "strong" calls are close to the size of the labeller's
+  own noise (12 posts: not conclusive).
+- The three flips were senior security or compliance ownership roles with no named standard.
+- Post-hoc sensitivity, not used for anything else: counting those 3 as strong gives rules-only
+  strict precision about 37% and strict recall about 80% (Airwallex is unflagged), instead of
+  32% / 100%. The 17 maybes not rechecked could shift it further. Inclusive results are
+  the headline numbers. Original labels are kept as the gold set.
+- Guide change for a future snapshot only: senior ownership of security or compliance = strong
+  even without a named standard; a standard as a nice-to-have in a non-security role = maybe.
