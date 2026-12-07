@@ -1,6 +1,6 @@
 from datetime import date, timedelta
 
-from sqlalchemy import func, select
+from sqlalchemy import event, func, select
 
 from signaldesk.alerts.dispatch import send_daily_alerts
 from signaldesk.db.models import Account, AlertSent, OutreachEvent, Rep, Score, Signal
@@ -190,3 +190,18 @@ def test_no_reps_configured(session):
     out = Outbox()
     summary = send_daily_alerts(session, send=out, today=TODAY)
     assert (summary.sent, out.sent) == (0, [])
+
+
+def test_full_reps_stop_the_scan_early(session):
+    make_rep(session, "de", ["DE"], capacity=1)
+    for i in range(30):
+        make_account(session, f"co{i:02d}", "DE", 90 - i)
+    statements = []
+    event.listen(
+        session.get_bind(),
+        "before_cursor_execute",
+        lambda conn, cursor, statement, parameters, context, many: statements.append(statement),
+    )
+    summary = send_daily_alerts(session, send=Outbox(), today=TODAY)
+    assert (summary.sent, summary.considered, summary.no_rep) == (1, 30, 29)
+    assert len(statements) < 30  # without the early exit this is about three per account

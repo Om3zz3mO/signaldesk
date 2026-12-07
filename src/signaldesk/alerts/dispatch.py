@@ -70,9 +70,16 @@ def send_daily_alerts(
     )
 
     ranked = sorted(latest_scores(session), key=lambda pair: (-pair[1].score, pair[0].id))
+    # Counted before the first commit, which expires every loaded object.
+    eligible = sum(1 for _, s in ranked if s.score >= min_score)
     for account, score in ranked:
         if score.score < min_score:
             break  # sorted high to low, so nothing below here qualifies
+        if not any(is_available(r, today) and load.get(r.id, 0) < r.capacity for r in reps):
+            # Every rep is full or away: count the rest, skip the work.
+            summary.no_rep += eligible - summary.considered
+            summary.considered = eligible
+            break
         summary.considered += 1
         last = session.scalar(
             select(func.max(AlertSent.alert_date)).where(AlertSent.account_id == account.id)

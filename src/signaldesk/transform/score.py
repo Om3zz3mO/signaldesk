@@ -1,7 +1,8 @@
+from collections import defaultdict
 from dataclasses import dataclass
 from datetime import UTC, date, datetime
 
-from sqlalchemy import select
+from sqlalchemy import func, insert, select
 from sqlalchemy.orm import Session
 
 from signaldesk.db.models import Account, Score, Signal
@@ -92,47 +93,65 @@ def top_reasons(reasons: list[dict], n: int = 3) -> str:
     return ", ".join(positive[:n])
 
 
+INSERT_CHUNK = 5000
+
+
 def score_all(session: Session, now: datetime | None = None) -> int:
     """Score every account that has signals. Returns the number of NEW score rows.
 
     A new row is written only when the score, rules version or reasons changed,
-    so running twice on the same day adds nothing.
+    so running twice on the same day adds nothing. Set-based: a fixed number of
+    queries however many accounts there are.
     """
     now = now or datetime.now(UTC)
     today = now.date()
-    inserted = 0
-    for account in session.scalars(select(Account).order_by(Account.id)):
-        rows = session.execute(
-            select(Signal.type, Signal.detected_at).where(Signal.account_id == account.id)
-        ).all()
-        if not rows:
-            continue
-        newest: dict[str, date] = {}
-        for sig_type, detected_at in rows:
-            d = detected_at.date()
-            if sig_type not in newest or d > newest[sig_type]:
-                newest[sig_type] = d
-        result = compute_score(
-            account.name_norm, newest, account.employee_count, account.country, today
+
+    newest: dict[int, dict[str, date]] = defaultdict(dict)
+    signal_rows = session.execute(
+        select(Signal.account_id, Signal.type, func.max(Signal.detected_at)).group_by(
+            Signal.account_id, Signal.type
         )
-        latest = session.scalar(
-            select(Score).where(Score.account_id == account.id).order_by(Score.id.desc()).limit(1)
-        )
-        if (
-            latest
-            and latest.score == result.score
-            and latest.rules_version == RULES_VERSION
-            and latest.reasons == result.reasons
-        ):
-            continue
-        session.add(
-            Score(
-                account_id=account.id,
-                score=result.score,
-                rules_version=RULES_VERSION,
-                reasons=result.reasons,
+    )
+    for account_id, signal_type, detected_at in signal_rows:
+        newest[account_id][signal_type] = detected_at.date()
+
+    latest = {
+        row.account_id: row
+        for row in session.execute(
+            select(Score.account_id, Score.score, Score.rules_version, Score.reasons).where(
+                Score.id.in_(select(func.max(Score.id)).group_by(Score.account_id))
             )
         )
-        inserted += 1
+    }
+
+    new_rows: list[dict] = []
+    accounts = session.execute(
+        select(Account.id, Account.name_norm, Account.employee_count, Account.country).order_by(
+            Account.id
+        )
+    )
+    for account_id, name_norm, employee_count, country in accounts:
+        dates = newest.get(account_id)
+        if not dates:
+            continue
+        result = compute_score(name_norm, dates, employee_count, country, today)
+        previous = latest.get(account_id)
+        if (
+            previous
+            and previous.score == result.score
+            and previous.rules_version == RULES_VERSION
+            and previous.reasons == result.reasons
+        ):
+            continue
+        new_rows.append(
+            {
+                "account_id": account_id,
+                "score": result.score,
+                "rules_version": RULES_VERSION,
+                "reasons": result.reasons,
+            }
+        )
+    for start in range(0, len(new_rows), INSERT_CHUNK):
+        session.execute(insert(Score), new_rows[start : start + INSERT_CHUNK])
     session.commit()
-    return inserted
+    return len(new_rows)

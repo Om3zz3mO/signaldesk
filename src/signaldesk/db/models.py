@@ -7,6 +7,7 @@ from sqlalchemy import (
     Date,
     DateTime,
     ForeignKey,
+    Index,
     Integer,
     String,
     Text,
@@ -41,6 +42,7 @@ class Rep(Base):
 
 class Account(Base):
     __tablename__ = "accounts"
+    __table_args__ = (Index("ix_accounts_crm", "crm_type", "crm_id"),)
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     signaldesk_id: Mapped[str] = mapped_column(String(64), unique=True, index=True)
