@@ -1,4 +1,4 @@
-from sqlalchemy import func, select
+from sqlalchemy import event, func, select
 
 from signaldesk.crm.base import AccountRecord
 from signaldesk.crm.fake import FakeCRM
@@ -136,3 +136,12 @@ def test_score_dropping_to_zero_still_reaches_an_already_synced_account(session)
     run = sync_accounts(session, crm)
     assert (run.rows_in, run.rows_out) == (1, 1)
     assert crm.accounts["id-acme"]["score"] == 0
+
+def test_sync_query_count_does_not_grow_with_accounts(session):
+    for i in range(30):
+        make(session, f"co{i:02d}", 50)
+    statements = []
+    event.listen(session.get_bind(), "before_cursor_execute", lambda *args: statements.append(1))
+    run = sync_accounts(session, FakeCRM(), batch_size=10)
+    assert run.rows_out == 30
+    assert len(statements) < 15  # a per-account version needs well over 60

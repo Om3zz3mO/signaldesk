@@ -4,7 +4,7 @@ import logging
 from dataclasses import asdict
 from datetime import UTC, datetime
 
-from sqlalchemy import func, select
+from sqlalchemy import func, select, update
 from sqlalchemy.orm import Session
 
 from signaldesk.crm.base import AccountRecord, CRMClient
@@ -42,6 +42,29 @@ def latest_scores(session: Session) -> list[tuple[Account, Score]]:
     )
     return [(account, score) for account, score in session.execute(stmt).all()]
 
+def latest_score_rows(session: Session):
+    """Like latest_scores, but plain rows instead of ORM objects: nothing to expire or reload."""
+    newest = select(func.max(Score.id)).group_by(Score.account_id)
+    stmt = (
+        select(
+            Account.id,
+            Account.signaldesk_id,
+            Account.name,
+            Account.domain,
+            Account.country,
+            Account.crm_id,
+            Account.crm_type,
+            Account.crm_hash,
+            Score.score,
+            Score.rules_version,
+            Score.reasons,
+        )
+        .join(Score, Score.account_id == Account.id)
+        .where(Score.id.in_(newest))
+        .order_by(Account.id)
+    )
+    return session.execute(stmt).all()
+
 
 def _record_failure(session: Session, run_id: int, crm: CRMClient, rec: AccountRecord, error):
     session.add(
@@ -71,21 +94,16 @@ def sync_accounts(
     error = None
     status = "success"
     try:
-        for account, score in latest_scores(session):
-            already_synced = bool(account.crm_id and account.crm_type == crm.name)
-            if score.score < min_score and not already_synced:
+        for row in latest_score_rows(session):
+            already_synced = bool(row.crm_id and row.crm_type == crm.name)
+            if row.score < min_score and not already_synced:
                 continue
-            rec = build_record(account, score)
+            rec = build_record(row, row)  # one row carries both the account and the score fields
             digest = record_hash(rec)
-            unchanged = (
-                account.crm_id
-                and account.crm_type == crm.name
-                and account.crm_hash == digest
-            )
-            if unchanged:
+            if already_synced and row.crm_hash == digest:
                 skipped += 1
             else:
-                pending.append((account.id, rec, digest))
+                pending.append((row.id, rec, digest))
 
         for start in range(0, len(pending), batch_size):
             chunk = pending[start : start + batch_size]
@@ -102,19 +120,26 @@ def sync_accounts(
 
             by_id = {o.signaldesk_id: o for o in outcomes}
             now = datetime.now(UTC)
+            updates = []
             for account_id, rec, digest in chunk:
                 outcome = by_id.get(rec.signaldesk_id)
                 if outcome and outcome.ok:
-                    account = session.get(Account, account_id)
-                    account.crm_type = crm.name
-                    account.crm_id = outcome.crm_id
-                    account.crm_hash = digest
-                    account.crm_synced_at = now
+                    updates.append(
+                        {
+                            "id": account_id,
+                            "crm_type": crm.name,
+                            "crm_id": outcome.crm_id,
+                            "crm_hash": digest,
+                            "crm_synced_at": now,
+                        }
+                    )
                     sent += 1
                 else:
                     reason = outcome.error if outcome else "no result returned"
                     _record_failure(session, run_id, crm, rec, reason)
                     failed += 1
+            if updates:
+                session.execute(update(Account), updates)  # one bulk UPDATE by primary key
             session.commit()
 
         if failed:

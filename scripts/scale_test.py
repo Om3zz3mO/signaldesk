@@ -166,6 +166,13 @@ def run_size(engine, counter: QueryCounter, n: int, budget: float, seed: int):
         start = time.perf_counter()
         poll_opportunities(session, crm, now=now)
         record("poll", wanted, time.perf_counter() - start, counter.count)
+        late = build_posts(min(n, 1000), seed=seed + 1)
+        for post in late:
+            post.external_id = f"late-{post.external_id}"
+        counter.count = 0
+        start = time.perf_counter()
+        late_run = run_pipeline(session, time_limited(late, budget), source="synthetic")
+        record("ingest@full", late_run.rows_in, time.perf_counter() - start, counter.count)
     return info, stages
 
 
@@ -176,7 +183,7 @@ def print_table(n: int, info: dict, stages: list[dict], budget: float, rtt_ms: f
         f"accounts {info['accounts']:,}, aliases {info['aliases']:,} "
         f"(about {expected:,} distinct companies expected)"
     )
-    header = f"{'stage':<9}{'rows':>9}{'time':>9}{'rows/s':>10}{'queries':>10}{'per row':>9}"
+    header = f"{'stage':<12}{'rows':>9}{'time':>9}{'rows/s':>10}{'queries':>10}{'per row':>9}"
     print(header + f"{'@' + format(rtt_ms, 'g') + 'ms':>10}")
     for s in stages:
         rows, seconds, queries = s["rows"], s["seconds"], s["queries"]
@@ -184,7 +191,7 @@ def print_table(n: int, info: dict, stages: list[dict], budget: float, rtt_ms: f
         per_row = queries / rows if rows else 0.0
         estimate = seconds + queries * rtt_ms / 1000
         print(
-            f"{s['stage']:<9}{rows:>9,}{fmt_duration(seconds):>9}{rate:>10,.0f}"
+            f"{s['stage']:<12}{rows:>9,}{fmt_duration(seconds):>9}{rate:>10,.0f}"
             f"{queries:>10,}{per_row:>9.1f}{fmt_duration(estimate):>10}"
         )
         if s.get("stopped"):
