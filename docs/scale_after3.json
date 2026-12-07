@@ -1,0 +1,178 @@
+{
+  "cpus": 2,
+  "date": "2026-12-07T10:25:08+00:00",
+  "ingest_budget_s": 120.0,
+  "label": "after3",
+  "python": "3.14.2",
+  "results": {
+    "1000": {
+      "info": {
+        "accounts": 800,
+        "aliases": 52,
+        "bulk_loaded_accounts": 0,
+        "ingest_processed": 1000
+      },
+      "stages": [
+        {
+          "queries": 0,
+          "rows": 1000,
+          "seconds": 0.018732837000243308,
+          "stage": "signals"
+        },
+        {
+          "queries": 8562,
+          "rows": 1000,
+          "seconds": 7.455692821000412,
+          "stage": "ingest",
+          "stopped": false,
+          "total": 1000
+        },
+        {
+          "queries": 4,
+          "rows": 800,
+          "seconds": 0.07123143900025752,
+          "stage": "score"
+        },
+        {
+          "queries": 9,
+          "rows": 800,
+          "seconds": 0.11342664799985869,
+          "stage": "sync"
+        },
+        {
+          "eligible": 255,
+          "queries": 278,
+          "rows": 800,
+          "seconds": 0.3917290179997508,
+          "sent": 15,
+          "stage": "alerts"
+        },
+        {
+          "queries": 165,
+          "rows": 80,
+          "seconds": 0.2517794860000322,
+          "stage": "poll"
+        },
+        {
+          "queries": 8629,
+          "rows": 1000,
+          "seconds": 7.484887253999659,
+          "stage": "ingest@full"
+        }
+      ]
+    },
+    "10000": {
+      "info": {
+        "accounts": 8000,
+        "aliases": 608,
+        "bulk_loaded_accounts": 0,
+        "ingest_processed": 10000
+      },
+      "stages": [
+        {
+          "queries": 0,
+          "rows": 10000,
+          "seconds": 0.1910412570000517,
+          "stage": "signals"
+        },
+        {
+          "queries": 86416,
+          "rows": 10000,
+          "seconds": 75.82197047699992,
+          "stage": "ingest",
+          "stopped": false,
+          "total": 10000
+        },
+        {
+          "queries": 5,
+          "rows": 8000,
+          "seconds": 0.6723772430000281,
+          "stage": "score"
+        },
+        {
+          "queries": 45,
+          "rows": 8000,
+          "seconds": 1.0579528489997756,
+          "stage": "sync"
+        },
+        {
+          "eligible": 2587,
+          "queries": 338,
+          "rows": 8000,
+          "seconds": 1.9737064769997232,
+          "sent": 15,
+          "stage": "alerts"
+        },
+        {
+          "queries": 1605,
+          "rows": 800,
+          "seconds": 2.5198108800000227,
+          "stage": "poll"
+        },
+        {
+          "queries": 8629,
+          "rows": 1000,
+          "seconds": 8.178522103999967,
+          "stage": "ingest@full"
+        }
+      ]
+    },
+    "100000": {
+      "info": {
+        "accounts": 86274,
+        "aliases": 162,
+        "bulk_loaded_accounts": 72027,
+        "ingest_processed": 14721
+      },
+      "stages": [
+        {
+          "queries": 0,
+          "rows": 100000,
+          "seconds": 1.9902081269997325,
+          "stage": "signals"
+        },
+        {
+          "queries": 131660,
+          "rows": 14721,
+          "seconds": 120.01565786000037,
+          "stage": "ingest",
+          "stopped": true,
+          "total": 100000
+        },
+        {
+          "queries": 21,
+          "rows": 86274,
+          "seconds": 8.381177514000228,
+          "stage": "score"
+        },
+        {
+          "queries": 437,
+          "rows": 86274,
+          "seconds": 14.676081587000226,
+          "stage": "sync"
+        },
+        {
+          "eligible": 23981,
+          "queries": 284,
+          "rows": 86274,
+          "seconds": 19.742766215999836,
+          "sent": 15,
+          "stage": "alerts"
+        },
+        {
+          "queries": 4005,
+          "rows": 2000,
+          "seconds": 7.9618373369994515,
+          "stage": "poll"
+        },
+        {
+          "queries": 8625,
+          "rows": 1000,
+          "seconds": 9.576571243999751,
+          "stage": "ingest@full"
+        }
+      ]
+    }
+  },
+  "rtt_ms": 51.0
+}

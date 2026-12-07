@@ -42,7 +42,14 @@ class Rep(Base):
 
 class Account(Base):
     __tablename__ = "accounts"
-    __table_args__ = (Index("ix_accounts_crm", "crm_type", "crm_id"),)
+    __table_args__ = (
+        Index("ix_accounts_crm", "crm_type", "crm_id"),
+        Index(
+            "ix_accounts_name_norm_prefix",
+            "name_norm",
+            postgresql_ops={"name_norm": "text_pattern_ops"},
+        ),
+    )
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     signaldesk_id: Mapped[str] = mapped_column(String(64), unique=True, index=True)
@@ -63,7 +70,14 @@ class Account(Base):
 
 class AccountAlias(Base):
     __tablename__ = "account_aliases"
-    __table_args__ = (UniqueConstraint("account_id", "alias"),)
+    __table_args__ = (
+        UniqueConstraint("account_id", "alias"),
+        Index(
+            "ix_account_aliases_alias_prefix",
+            "alias",
+            postgresql_ops={"alias": "text_pattern_ops"},
+        ),
+    )
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     account_id: Mapped[int] = mapped_column(ForeignKey("accounts.id"), index=True)
