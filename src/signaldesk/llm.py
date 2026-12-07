@@ -28,6 +28,7 @@ class _Retryable(Exception):
     pass
 
 _THINK = re.compile(r"<think>.*?</think>", re.DOTALL | re.IGNORECASE)
+_DASHES = str.maketrans({"\u2010": "-", "\u2011": "-"})
 def clean_output(text: str | None) -> str:
     """Trim whitespace and strip a wrapping code fence if the model added one."""
     text = _THINK.sub("", text or "").strip()
@@ -36,7 +37,7 @@ def clean_output(text: str | None) -> str:
         if lines and lines[-1].strip().startswith("```"):
             lines = lines[:-1]
         text = "\n".join(lines).strip()
-    return text
+    return text.translate(_DASHES)
 
 
 def _error_text(resp: httpx.Response) -> str:

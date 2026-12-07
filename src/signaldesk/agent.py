@@ -1,5 +1,6 @@
 import hashlib
 import logging
+import os
 import re
 from dataclasses import dataclass, field
 
@@ -14,28 +15,40 @@ from signaldesk.transform.score import top_reasons
 
 log = logging.getLogger(__name__)
 
-PROMPT_VERSION = "v1"
+PROMPT_VERSION = "v2"
 NARRATIVE_WORDS = 90
 EMAIL_WORDS = 140
 MAX_SIGNALS = 6
 
+DEFAULT_OFFER = (
+    "We provide software that helps companies prepare for and keep up ISO 27001, TISAX, "
+    "SOC 2 and NIS2 audits."
+)
+
 NARRATIVE_SYSTEM = (
-    "You help a sales rep decide whether to call a company about security-compliance "
-    "automation (ISO 27001, TISAX, SOC 2, NIS2, GDPR). Write a short note on why this company "
-    "may be worth a call now. Use ONLY the facts provided. Do not invent numbers, names, "
-    "events, products or opinions about the company. If a fact is missing, say nothing about "
-    "it. Name the concrete evidence: which standard or role appears in which job post. "
-    f"Maximum {NARRATIVE_WORDS} words. Plain text only: no markdown, no headings, no bullets."
+    "You help a sales rep decide whether to call a company about security-compliance software. "
+    "Write a short note on why this company may be worth a call. State ONLY what the facts say, "
+    "close to their wording: which standard or role appears in which job post, and when. Do not "
+    "interpret what the postings say about the company's plans, priorities, focus or investment. "
+    "Do not invent numbers, names, events, products or opinions. If a fact is missing, say "
+    f"nothing about it. Maximum {NARRATIVE_WORDS} words. Plain text only: no markdown, no "
+    "headings, no bullets."
 )
 EMAIL_SYSTEM = (
     "You draft a first-touch email from a sales rep to the person responsible for security or "
-    "compliance at a company. Use ONLY the facts provided. The reason for writing is the "
-    "public job post(s) in the facts; do not claim to know anything else about the company or "
-    "its compliance status. No flattery, no pressure, no invented numbers. End with one "
-    "low-pressure question. Use the placeholders [Name] and [Your name]. Format: first line "
+    "compliance at a company. Use ONLY the facts provided for anything about the company. The "
+    "reason for writing is the public job post(s) in the facts; do not claim to know anything "
+    "else about the company or its compliance status, and do not interpret what the posts say "
+    "about its plans or priorities. Describe what we do using ONLY the offer line provided; add "
+    "no benefits, numbers or promises. No flattery, no pressure. End with one low-pressure "
+    "question. Use the placeholders [Name], [Your name] and [Your company]. Format: first line "
     f"'Subject: ...', a blank line, then the body. Maximum {EMAIL_WORDS} words in total, "
     "plain text."
 )
+
+def offer_text() -> str:
+    """What the sender's company does. Edit DEFAULT_OFFER, or set AGENT_OFFER, to match."""
+    return os.environ.get("AGENT_OFFER", "").strip() or DEFAULT_OFFER
 
 STANDARDS = {
     "ISO 27001": r"27001",
@@ -57,7 +70,8 @@ STANDARDS = {
 _STANDARD_RES = {name: re.compile(p, re.IGNORECASE) for name, p in STANDARDS.items()}
 AVOID = re.compile(
     r"\b(breach\w*|hack\w*|fined|fines|lawsuit\w*|non-?complian\w*|revenue|funding|funded"
-    r"|raised|acquisition|acquired|layoffs?)\b",
+    r"|raised|acquisition|acquired|layoffs?"
+    r"|signal\w*|invest\w*|commit\w*|focus\w*|priorit\w+|indicat\w+|suggest\w*|demonstrat\w+)\b",
     re.IGNORECASE,
 )
 NUMBER = re.compile(r"\d[\d,]*\d|\d")
@@ -153,21 +167,28 @@ def facts_text(f: AccountFacts) -> str:
 
 
 def facts_hash(f: AccountFacts) -> str:
-    return hashlib.sha256(f"{facts_text(f)}|{PROMPT_VERSION}".encode()).hexdigest()[:32]
+    raw = f"{facts_text(f)}|{PROMPT_VERSION}|{offer_text()}"
+    return hashlib.sha256(raw.encode()).hexdigest()[:32]
 
 
-def user_prompt(f: AccountFacts) -> str:
-    return f"Facts:\n{facts_text(f)}\n\nWrite it now."
+def user_prompt(f: AccountFacts, offer: str | None = None) -> str:
+    text = f"Facts:\n{facts_text(f)}\n\n"
+    if offer:
+        text += f"Our offer (the only thing you may say about what we do): {offer}\n\n"
+    return text + "Write it now."
 
 
 def standards_in(text: str) -> set[str]:
     return {name for name, pattern in _STANDARD_RES.items() if pattern.search(text)}
 
 
-def check_text(text: str, facts: AccountFacts, max_words: int) -> list[str]:
-    """Mechanical grounding check: standards, numbers and risky claims must come from the facts."""
+def check_text(
+    text: str, facts: AccountFacts, max_words: int, extra_source: str = ""
+) -> list[str]:
+    """Mechanical grounding check: standards, numbers and risky claims must come from the facts
+    (plus, for the email, the offer line)."""
     problems: list[str] = []
-    source = facts_text(facts)
+    source = facts_text(facts) + "\n" + extra_source
     words = len(text.split())
     if words > max_words:
         problems.append(f"too long: {words} words, the limit is {max_words}")
@@ -175,7 +196,7 @@ def check_text(text: str, facts: AccountFacts, max_words: int) -> list[str]:
         problems.append(f"mentions {name}, which is not in the facts")
     flat = source.replace(",", "")
     for number in sorted({n.replace(",", "") for n in NUMBER.findall(text)}):
-        if len(number) >= 2 and number not in flat:
+        if len(number) >= 2 and not re.search(rf"(?<!\d){re.escape(number)}(?!\d)", flat):
             problems.append(f"the number {number} is not in the facts")
     lowered = source.lower()
     for word in sorted({m.group(0).lower() for m in AVOID.finditer(text)}):
@@ -184,8 +205,10 @@ def check_text(text: str, facts: AccountFacts, max_words: int) -> list[str]:
     return problems
 
 
-def _problems(text: str, facts: AccountFacts, max_words: int, require_subject: bool):
-    problems = check_text(text, facts, max_words)
+def _problems(
+    text: str, facts: AccountFacts, max_words: int, require_subject: bool, extra_source: str = ""
+):
+    problems = check_text(text, facts, max_words, extra_source)
     if require_subject and not text.lower().startswith("subject:"):
         problems.append("the email must start with 'Subject:'")
     return problems
@@ -198,11 +221,13 @@ def generate_checked(
     max_words: int,
     require_subject: bool = False,
     max_tokens: int = 400,
+    offer: str | None = None,
 ) -> tuple[str, list[str]]:
     """One answer, checked; if it fails, one retry that lists the problems."""
-    user = user_prompt(facts)
+    user = user_prompt(facts, offer)
+    extra = offer or ""
     text = llm.complete(system, user, max_tokens=max_tokens)
-    problems = _problems(text, facts, max_words, require_subject)
+    problems = _problems(text, facts, max_words, require_subject, extra)
     if problems:
         listed = "\n".join(f"- {p}" for p in problems)
         retry = (
@@ -210,7 +235,7 @@ def generate_checked(
             "Write it again, fixing every problem and using only the facts above."
         )
         text = llm.complete(system, retry, max_tokens=max_tokens)
-        problems = _problems(text, facts, max_words, require_subject)
+        problems = _problems(text, facts, max_words, require_subject, extra)
     return text, problems
 
 
@@ -247,7 +272,7 @@ def build_brief(session: Session, llm: LLMClient, account_id: int) -> BriefResul
 
     narrative, note_problems = generate_checked(llm, NARRATIVE_SYSTEM, facts, NARRATIVE_WORDS)
     email, email_problems = generate_checked(
-        llm, EMAIL_SYSTEM, facts, EMAIL_WORDS, require_subject=True
+        llm, EMAIL_SYSTEM, facts, EMAIL_WORDS, require_subject=True, offer=offer_text()
     )
     problems = [f"note: {p}" for p in note_problems] + [f"email: {p}" for p in email_problems]
     event = OutreachEvent(

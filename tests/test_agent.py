@@ -13,6 +13,7 @@ from signaldesk.agent import (
     facts_text,
     gather_facts,
     generate_for_top,
+    offer_text,
     pending_briefs,
     reject_brief,
     tidy_snippet,
@@ -296,3 +297,32 @@ def test_tidy_snippet_trims_partial_edge_words_only_on_long_text():
         "...lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor, "
         "incididunt ut labore et dolore magna aliqua ut enim ad minim..."
     )
+
+def test_check_flags_interpretive_wording_unless_the_facts_use_it():
+    facts = make_facts()
+    problems = check_text("It shows a strong focus on security investment.", facts, 90)
+    assert any("focus" in p for p in problems)
+    assert any("investment" in p for p in problems)
+    assert check_text("The post lists ISO 27001.", facts, 90) == []
+
+
+def test_numbers_must_appear_as_whole_numbers_in_the_facts():
+    # "20" occurs inside 2026 and 27001 in the facts, but never as a number of its own.
+    assert any("20" in p for p in check_text("They employ 20 people.", make_facts(), 90))
+    assert check_text("They employ 80 people.", make_facts(), 90) == []
+
+
+def test_offer_text_counts_as_a_source_for_the_email_check():
+    facts = make_facts(signals=(SignalFact("security_role", "Security Lead", "", "2026-12-01"),))
+    text = "We help with NIS2 audits."
+    assert any("NIS2" in p for p in check_text(text, facts, 90))
+    assert check_text(text, facts, 90, extra_source="We help with NIS2 audits.") == []
+
+
+def test_email_prompt_carries_the_offer_and_the_note_prompt_does_not(session):
+    acc = make_account(session)
+    llm = StubLLM([NARRATIVE, EMAIL])
+    build_brief(session, llm, acc.id)
+    assert "Our offer" not in llm.calls[0][1]
+    assert "Our offer" in llm.calls[1][1]
+    assert offer_text() in llm.calls[1][1]

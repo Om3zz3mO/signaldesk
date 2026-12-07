@@ -160,3 +160,7 @@ def test_llm_max_tokens_from_env(monkeypatch):
     monkeypatch.setenv("LLM_MAX_TOKENS", "lots")
     with pytest.raises(LLMError, match="whole number"):
         llm_from_env()
+
+
+def test_clean_output_turns_non_breaking_hyphens_into_plain_ones():
+    assert clean_output("posted 2026\u201112\u201105") == "posted 2026-12-05"
