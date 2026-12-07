@@ -139,3 +139,18 @@ first pass means memory may inflate agreement, so read this as an upper bound. O
   the headline numbers. Original labels are kept as the gold set.
 - Guide change for a future snapshot only: senior ownership of security or compliance = strong
   even without a named standard; a standard as a nice-to-have in a non-security role = maybe.
+
+## Post-hoc review of the 18 tier-2 picks (descriptive; nothing was tuned from it)
+My stated expectation was "security jobs without a compliance angle". The data mostly contradict it.
+- 3 of 18 picks have a security-sounding title (2 of them are the real maybes); the other 15 are
+  sales, marketing, product and engineering roles, all labelled none. For comparison, 7 of 359
+  unflagged posts have such a title.
+- 13 of 18 picks came from the soc2_saas ICP text and all 13 were none. The iso27001_midmarket text
+  gave 5 picks, 2 real (interval about 12-77%). The SOC 2 text describes a company type, so it
+  likely matches generic SaaS boilerplate; the ISO text describes a role. Not tested further.
+- All 18 picks are English (about 60% of the gold set is), consistent with English-only ICP texts.
+- Qwen 7B agreed with the labeller on 16 of 18 picks and kept 4 (the 2 real, 2 borderline).
+  A cascade (embedding ranker, then LLM check) would give roughly 74% precision / 65% recall on this
+  sample, but that is arithmetic on 4 posts chosen after seeing the picks: a hypothesis for a
+  fresh snapshot. It also needs a GPU step the free production stack does not have.
+- Not changed: rules v1, the ICP texts, the 5% depth.
