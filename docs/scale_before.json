@@ -1,0 +1,160 @@
+{
+  "cpus": 2,
+  "date": "2026-12-07T05:02:40+00:00",
+  "ingest_budget_s": 120.0,
+  "label": "before",
+  "python": "3.14.2",
+  "results": {
+    "1000": {
+      "info": {
+        "accounts": 800,
+        "aliases": 52,
+        "bulk_loaded_accounts": 0,
+        "ingest_processed": 1000
+      },
+      "stages": [
+        {
+          "queries": 0,
+          "rows": 1000,
+          "seconds": 0.018022230000042327,
+          "stage": "signals"
+        },
+        {
+          "queries": 8562,
+          "rows": 1000,
+          "seconds": 7.112128841999947,
+          "stage": "ingest",
+          "stopped": false,
+          "total": 1000
+        },
+        {
+          "queries": 2401,
+          "rows": 800,
+          "seconds": 1.5498559279999427,
+          "stage": "score"
+        },
+        {
+          "queries": 1605,
+          "rows": 800,
+          "seconds": 0.9395608190000075,
+          "stage": "sync"
+        },
+        {
+          "eligible": 255,
+          "queries": 932,
+          "rows": 800,
+          "seconds": 0.7357146440001543,
+          "sent": 15,
+          "stage": "alerts"
+        },
+        {
+          "queries": 165,
+          "rows": 80,
+          "seconds": 0.25311327999997957,
+          "stage": "poll"
+        }
+      ]
+    },
+    "10000": {
+      "info": {
+        "accounts": 8000,
+        "aliases": 608,
+        "bulk_loaded_accounts": 0,
+        "ingest_processed": 10000
+      },
+      "stages": [
+        {
+          "queries": 0,
+          "rows": 10000,
+          "seconds": 0.24739803299985397,
+          "stage": "signals"
+        },
+        {
+          "queries": 86416,
+          "rows": 10000,
+          "seconds": 73.947790962,
+          "stage": "ingest",
+          "stopped": false,
+          "total": 10000
+        },
+        {
+          "queries": 24001,
+          "rows": 8000,
+          "seconds": 15.229697780000151,
+          "stage": "score"
+        },
+        {
+          "queries": 16005,
+          "rows": 8000,
+          "seconds": 9.54342685000006,
+          "stage": "sync"
+        },
+        {
+          "eligible": 2587,
+          "queries": 7928,
+          "rows": 8000,
+          "seconds": 5.9859693069997775,
+          "sent": 15,
+          "stage": "alerts"
+        },
+        {
+          "queries": 1605,
+          "rows": 800,
+          "seconds": 3.4227601059999415,
+          "stage": "poll"
+        }
+      ]
+    },
+    "100000": {
+      "info": {
+        "accounts": 86263,
+        "aliases": 175,
+        "bulk_loaded_accounts": 71624,
+        "ingest_processed": 15140
+      },
+      "stages": [
+        {
+          "queries": 0,
+          "rows": 100000,
+          "seconds": 1.9205581069998061,
+          "stage": "signals"
+        },
+        {
+          "queries": 135403,
+          "rows": 15140,
+          "seconds": 120.0103823930001,
+          "stage": "ingest",
+          "stopped": true,
+          "total": 100000
+        },
+        {
+          "queries": 258790,
+          "rows": 86263,
+          "seconds": 557.60080726,
+          "stage": "score"
+        },
+        {
+          "queries": 172531,
+          "rows": 86263,
+          "seconds": 103.86717572499992,
+          "stage": "sync"
+        },
+        {
+          "eligible": 23985,
+          "queries": 72122,
+          "rows": 86263,
+          "seconds": 57.11368635100007,
+          "sent": 15,
+          "stage": "alerts"
+        },
+        {
+          "queries": 4005,
+          "rows": 2000,
+          "seconds": 31.040570416000264,
+          "stage": "poll"
+        }
+      ]
+    }
+  },
+  "rtt_ms": 50.0
+}
