@@ -177,3 +177,11 @@ def test_cases_without_evidence_are_skipped_by_design_in_v3():
     assert (note.skipped, email.skipped) == (True, True)
     assert llm.calls == []
     assert summarize([note, email])["note"]["skipped"] == 1
+
+
+def test_requirement_wording_is_flagged_unless_the_facts_use_it():
+    plain = make_facts([sig("soc2", "Experience with SOC 2", 1)])
+    problems = check_paragraph("I noticed a post listing SOC 2 as a requirement.", plain)
+    assert any("requirement" in p for p in problems)
+    required = make_facts([sig("soc2", "SOC 2 is required for this role", 1)])
+    assert check_paragraph("I noticed a post saying SOC 2 is required.", required) == []

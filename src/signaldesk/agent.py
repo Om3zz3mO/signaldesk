@@ -15,7 +15,7 @@ from signaldesk.transform.score import top_reasons
 
 log = logging.getLogger(__name__)
 
-PROMPT_VERSION = "v2"
+PROMPT_VERSION = "v3"
 NARRATIVE_WORDS = 90
 EMAIL_WORDS = 140
 MAX_SIGNALS = 6
@@ -186,7 +186,8 @@ def check_text(
     text: str, facts: AccountFacts, max_words: int, extra_source: str = ""
 ) -> list[str]:
     """Mechanical grounding check: standards, numbers and risky claims must come from the facts
-    (plus, for the email, the offer line)."""
+    (plus whatever the caller passes as extra_source: the offer line for v2 emails, the grouped
+    facts text for v3)."""
     problems: list[str] = []
     source = facts_text(facts) + "\n" + extra_source
     words = len(text.split())
@@ -270,10 +271,12 @@ def build_brief(session: Session, llm: LLMClient, account_id: int) -> BriefResul
     if existing is not None:
         return _result(existing, created=False)
 
-    narrative, note_problems = generate_checked(llm, NARRATIVE_SYSTEM, facts, NARRATIVE_WORDS)
-    email, email_problems = generate_checked(
-        llm, EMAIL_SYSTEM, facts, EMAIL_WORDS, require_subject=True, offer=offer_text()
-    )
+    from signaldesk import agent_v3  # imported here: agent_v3 imports this module
+
+    if not facts.signals:
+        raise AgentError(f"account {account_id} has no evidence to write about")
+    narrative, note_problems = agent_v3.generate_note(llm, facts)
+    email, email_problems = agent_v3.generate_email(llm, facts, offer=offer_text())
     problems = [f"note: {p}" for p in note_problems] + [f"email: {p}" for p in email_problems]
     event = OutreachEvent(
         account_id=account_id,
@@ -284,7 +287,7 @@ def build_brief(session: Session, llm: LLMClient, account_id: int) -> BriefResul
             "problems": problems,
             "narrative": narrative,
             "email": email,
-            "facts": facts_text(facts),
+            "facts": agent_v3.facts_text_v3(facts),
             "prompt_version": PROMPT_VERSION,
             "llm": llm.name,
         },
@@ -319,7 +322,7 @@ def generate_for_top(
             break
         try:
             result = build_brief(session, llm, account_id)
-        except LLMError as exc:
+        except (LLMError, AgentError) as exc:
             session.rollback()
             log.warning("brief for account %s failed: %s", account_id, exc)
             summary.failed += 1

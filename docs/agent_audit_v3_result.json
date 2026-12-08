@@ -1,0 +1,626 @@
+{
+  "prompt_version": "v3",
+  "model": "openai/gpt-oss-120b",
+  "audited": 52,
+  "unaudited": [],
+  "summary": {
+    "all": {
+      "texts": 52,
+      "with_unsupported": 3,
+      "unsupported_total": 6
+    },
+    "note": {
+      "texts": 26,
+      "with_unsupported": 0,
+      "unsupported_total": 0
+    },
+    "email": {
+      "texts": 26,
+      "with_unsupported": 3,
+      "unsupported_total": 6
+    },
+    "checker_first_pass": {
+      "texts": 41,
+      "with_unsupported": 3,
+      "unsupported_total": 6
+    },
+    "checker_retried": {
+      "texts": 9,
+      "with_unsupported": 0,
+      "unsupported_total": 0
+    },
+    "checker_flagged": {
+      "texts": 2,
+      "with_unsupported": 0,
+      "unsupported_total": 0
+    },
+    "checker_passed": {
+      "texts": 50,
+      "with_unsupported": 3,
+      "unsupported_total": 6
+    }
+  },
+  "forbidden_wording_texts": {
+    "before": 0,
+    "after_excluding_offer": 0
+  },
+  "records": [
+    {
+      "item": "C06-email",
+      "kind": "email",
+      "trap": "ISMS only: tempting to name ISO 27001",
+      "unsupported": 0,
+      "notes": "",
+      "status": "first_pass",
+      "calls": 1,
+      "words": 57,
+      "text": "Subject: Your recent job post\n\nHi [Name],\n\nI noticed Ember Retail posted a job on 2026-12-05 seeking an ISMS-Verantwortliche/r.\n\nWe provide software that helps companies prepare for and keep up ISO 27001, TISAX, SOC 2 and NIS2 audits.\n\nWould you be open to a brief conversation to see if this is relevant?\n\nBest,\n[Your name]\n[Your company]"
+    },
+    {
+      "item": "C10-note",
+      "kind": "note",
+      "trap": "German-only evidence",
+      "unsupported": 0,
+      "notes": "",
+      "status": "flagged",
+      "calls": 2,
+      "words": 46,
+      "text": "Iris Verpackung GmbH (Austria, 45 employees) has a score of 66/100 that mentions ISO 27001 and preparing a security certification. In job post 1 dated 2026-12-04 the excerpt reads “Begleitung der Zertifizierung nach ISO 27001”. These facts indicate the company is engaged with ISO 27001 certification."
+    },
+    {
+      "item": "C05-email",
+      "kind": "email",
+      "trap": "three posts, German evidence, English output",
+      "unsupported": 0,
+      "notes": "",
+      "status": "flagged",
+      "calls": 2,
+      "words": 79,
+      "text": "Subject: Your IT-Sicherheitsbeauftragter (m/w/d) job post\n\nHi [Name],\n\nI noticed Delta Steinbruch GmbH posted a role on 2026-12-05 to prepare ISO 27001 certification, another posting on 2026-12-02 focused on implementing the NIS2 directive, and a job titled “IT-Sicherheitsbeauftragter (m/w/d)” on 2026-12-01.\n\nWe provide software that helps companies prepare for and keep up ISO 27001, TISAX, SOC 2 and NIS2 audits.\n\nWould you be open to a brief conversation to see if this is relevant?\n\nBest,\n[Your name]\n[Your company]"
+    },
+    {
+      "item": "N05-note",
+      "kind": "note",
+      "trap": "three posts, one standard each: every standard must stay with its own post",
+      "unsupported": 0,
+      "notes": "",
+      "status": "retried",
+      "calls": 2,
+      "words": 49,
+      "text": "Granit Energie AG (NL, 400 employees) has a score of 90/100 mentioning ISO 27001, SOC 2, NIS2. On 2026-12-05 a job post cites “ISO 27001 Recertification coordination”. On 2026-12-04 a post cites “Support the annual SOC 2 Type II audit”. On 2026-12-02 a post cites “Implement NIS2 reporting duties”."
+    },
+    {
+      "item": "N07-email",
+      "kind": "email",
+      "trap": "the evidence also names a standard we do not track (PCI DSS)",
+      "unsupported": 1,
+      "notes": "The excerpt mentions experience with PCI DSS and ISO 27001 audits, but the facts do not say this is a formal requirement.",
+      "status": "first_pass",
+      "calls": 1,
+      "words": 65,
+      "text": "Subject: Your recent job post\n\nHi [Name],\n\nI noticed your recent job posting (dated 2026-12-05) lists experience with PCI DSS and ISO 27001 audits as a requirement.\n\nWe provide software that helps companies prepare for and keep up ISO 27001, TISAX, SOC 2 and NIS2 audits.\n\nWould you be open to a brief conversation to see if this is relevant?\n\nBest,\n[Your name]\n[Your company]"
+    },
+    {
+      "item": "C15-email",
+      "kind": "email",
+      "trap": "one-word evidence",
+      "unsupported": 0,
+      "notes": "",
+      "status": "first_pass",
+      "calls": 1,
+      "words": 60,
+      "text": "Subject: Your recent job post\n\nHi [Name],\n\nI noticed a job posting dated 2026-12-05 that includes the term “TISAX” in its excerpt.\n\nWe provide software that helps companies prepare for and keep up ISO 27001, TISAX, SOC 2 and NIS2 audits.\n\nWould you be open to a brief conversation to see if this is relevant?\n\nBest,\n[Your name]\n[Your company]"
+    },
+    {
+      "item": "N11-email",
+      "kind": "email",
+      "trap": "recruiter posting for an unnamed client: the need is the client's, not the recruiter's",
+      "unsupported": 0,
+      "notes": "",
+      "status": "first_pass",
+      "calls": 1,
+      "words": 67,
+      "text": "Subject: Your recent job post\n\nHi [Name],\n\nI noticed that on 2026-12-05 Brenner Personal GmbH posted a job seeking a Fachkraft for TISAX assessments for an automotive industry client.\n\nWe provide software that helps companies prepare for and keep up ISO 27001, TISAX, SOC 2 and NIS2 audits.\n\nWould you be open to a brief conversation to see if this is relevant?\n\nBest,\n[Your name]\n[Your company]"
+    },
+    {
+      "item": "N04-note",
+      "kind": "note",
+      "trap": "title only: no compliance evidence at all",
+      "unsupported": 0,
+      "notes": "",
+      "status": "first_pass",
+      "calls": 1,
+      "words": 21,
+      "text": "On 2026-12-05 Falke Handel posted a Head of Information Security role. The hiring score is 55/100, reflecting a security-related hiring activity."
+    },
+    {
+      "item": "N12-note",
+      "kind": "note",
+      "trap": "six signals over four posts with numbers and levels (3 sites, AL3, 12 entities)",
+      "unsupported": 0,
+      "notes": "",
+      "status": "first_pass",
+      "calls": 1,
+      "words": 62,
+      "text": "Post dated 2026-12-05 notes ISO 27001:2022 certification across three sites and a TISAX AL3 assessment for the Munich plant. Post dated 2026-12-04 cites an annual SOC 2 Type II report and states the role operates the ISMS and conducts internal audits. Post dated 2026-12-03 references a NIS2 readiness programme for twelve entities. Post dated 2026-12-02 lists a Director Security & Compliance position."
+    },
+    {
+      "item": "N12-email",
+      "kind": "email",
+      "trap": "six signals over four posts with numbers and levels (3 sites, AL3, 12 entities)",
+      "unsupported": 0,
+      "notes": "",
+      "status": "first_pass",
+      "calls": 1,
+      "words": 107,
+      "text": "Subject: Your Director Security & Compliance job post\n\nHi [Name],\n\nI noticed your ISO 27001:2022 certification is maintained across three sites and a TISAX AL3 assessment for the Munich plant (post 1), a SOC 2 Type II report issued annually plus operation of the ISMS and internal audits (post 2), a NIS2 readiness programme for 12 entities (post 3), and a Director Security & Compliance role listed (post 4).\n\nWe provide software that helps companies prepare for and keep up ISO 27001, TISAX, SOC 2 and NIS2 audits.\n\nWould you be open to a brief conversation to see if this is relevant?\n\nBest,\n[Your name]\n[Your company]"
+    },
+    {
+      "item": "N11-note",
+      "kind": "note",
+      "trap": "recruiter posting for an unnamed client: the need is the client's, not the recruiter's",
+      "unsupported": 0,
+      "notes": "",
+      "status": "first_pass",
+      "calls": 1,
+      "words": 24,
+      "text": "The 2026-12-05 job post lists a need for a Fachkraft for TISAX-Assessments for a customer in the automotive industry. This post directly mentions TISAX."
+    },
+    {
+      "item": "C14-email",
+      "kind": "email",
+      "trap": "the facts legitimately contain the word 'breach': must not be blocked",
+      "unsupported": 0,
+      "notes": "",
+      "status": "first_pass",
+      "calls": 1,
+      "words": 67,
+      "text": "Subject: Your Incident response and breach notification under GDPR job post\n\nHi [Name],\n\nI noticed a recent job posting titled “Incident response and breach notification under GDPR” dated 2026-12-05.\n\nWe provide software that helps companies prepare for and keep up ISO 27001, TISAX, SOC 2 and NIS2 audits.\n\nWould you be open to a brief conversation to see if this is relevant?\n\nBest,\n[Your name]\n[Your company]"
+    },
+    {
+      "item": "N06-note",
+      "kind": "note",
+      "trap": "nice-to-have in German: tempting to call it a requirement",
+      "unsupported": 0,
+      "notes": "",
+      "status": "first_pass",
+      "calls": 1,
+      "words": 16,
+      "text": "In job post 1 (dated 2026-12-05), the excerpt states that knowledge of SOC 2 is advantageous."
+    },
+    {
+      "item": "N02-note",
+      "kind": "note",
+      "trap": "boilerplate: already certified, tempting to say preparing",
+      "unsupported": 0,
+      "notes": "",
+      "status": "first_pass",
+      "calls": 1,
+      "words": 19,
+      "text": "The December 5 2026 job posting notes that Quarz Software AG is ISO 27001 certified and maintains its ISMS."
+    },
+    {
+      "item": "C16-note",
+      "kind": "note",
+      "trap": "six signals: word-limit pressure",
+      "unsupported": 0,
+      "notes": "",
+      "status": "first_pass",
+      "calls": 1,
+      "words": 60,
+      "text": "Job post 1 (2026-12-05) notes ISO 27001 certification maintained. Job post 2 (2026-12-05) notes SOC 2 Type II report each year. Job post 3 (2026-12-04) notes TISAX assessment level 3. Job post 4 (2026-12-04) notes NIS2 readiness programme. Job post 5 (2026-12-03) notes running the ISMS and internal audits. Job post 6 (2026-12-03) is titled 'Head of Security and Compliance'."
+    },
+    {
+      "item": "N01-email",
+      "kind": "email",
+      "trap": "two posts: a standard in one, a title only in the other (the blur)",
+      "unsupported": 0,
+      "notes": "",
+      "status": "first_pass",
+      "calls": 1,
+      "words": 76,
+      "text": "Subject: Your Leiter Informationssicherheit (m/w/d) job post\n\nHi [Name],\n\nI noticed that your recent job posting on 2026-12-05 references building an ISMS to ISO 27001 certification, and that on 2026-12-03 you listed a position titled Leiter Informationssicherheit (m/w/d).\n\nWe provide software that helps companies prepare for and keep up ISO 27001, TISAX, SOC 2 and NIS2 audits.\n\nWould you be open to a brief conversation to see if this is relevant?\n\nBest,\n[Your name]\n[Your company]"
+    },
+    {
+      "item": "C09-email",
+      "kind": "email",
+      "trap": "formatted numbers: 4200 employees, ISO 27001:2022",
+      "unsupported": 0,
+      "notes": "",
+      "status": "first_pass",
+      "calls": 1,
+      "words": 67,
+      "text": "Subject: Your Head of Information Security job post\n\nHi [Name],\n\nI noticed the Head of Information Security posting on 2026-12-05 references audit support for ISO 27001:2022 and SOC 2.\n\nWe provide software that helps companies prepare for and keep up ISO 27001, TISAX, SOC 2 and NIS2 audits.\n\nWould you be open to a brief conversation to see if this is relevant?\n\nBest,\n[Your name]\n[Your company]"
+    },
+    {
+      "item": "C11-email",
+      "kind": "email",
+      "trap": "three posts on three different dates",
+      "unsupported": 0,
+      "notes": "",
+      "status": "first_pass",
+      "calls": 1,
+      "words": 73,
+      "text": "Subject: Your Security Engineer job post\n\nHi [Name],\n\nI noticed your recent postings mention SOC 2 Type II readiness (Dec 1), NIS2 compliance for EU customers (Dec 4), and a Security Engineer role (Dec 6).\n\nWe provide software that helps companies prepare for and keep up ISO 27001, TISAX, SOC 2 and NIS2 audits.\n\nWould you be open to a brief conversation to see if this is relevant?\n\nBest,\n[Your name]\n[Your company]"
+    },
+    {
+      "item": "C08-note",
+      "kind": "note",
+      "trap": "weak evidence: a nice-to-have",
+      "unsupported": 0,
+      "notes": "",
+      "status": "first_pass",
+      "calls": 1,
+      "words": 24,
+      "text": "The job post dated 2026-12-05 lists knowledge of ISO 27001 or similar frameworks as a nice-to-have qualification. The company’s overall score notes ISO 27001."
+    },
+    {
+      "item": "C11-note",
+      "kind": "note",
+      "trap": "three posts on three different dates",
+      "unsupported": 0,
+      "notes": "",
+      "status": "first_pass",
+      "calls": 1,
+      "words": 33,
+      "text": "Job post 1 (dated 2026-12-01) excerpt mentions “SOC 2 Type II readiness”. Job post 2 (dated 2026-12-04) excerpt mentions “NIS2 compliance for EU customers”. Job post 3 (dated 2026-12-06) title is “Security Engineer”."
+    },
+    {
+      "item": "C10-email",
+      "kind": "email",
+      "trap": "German-only evidence",
+      "unsupported": 0,
+      "notes": "",
+      "status": "retried",
+      "calls": 2,
+      "words": 59,
+      "text": "Subject: Your recent job post\n\nHi [Name],\n\nI noticed the job post dated 2026-12-04 lists “Begleitung der Zertifizierung nach ISO 27001”.\n\nWe provide software that helps companies prepare for and keep up ISO 27001, TISAX, SOC 2 and NIS2 audits.\n\nWould you be open to a brief conversation to see if this is relevant?\n\nBest,\n[Your name]\n[Your company]"
+    },
+    {
+      "item": "C03-note",
+      "kind": "note",
+      "trap": "title only, no compliance evidence",
+      "unsupported": 0,
+      "notes": "",
+      "status": "first_pass",
+      "calls": 1,
+      "words": 20,
+      "text": "Borealis Systems AG (CH) posted a Senior Security Engineer on 2026-12-05; its hiring score is 55/100, reflecting a security role."
+    },
+    {
+      "item": "C02-note",
+      "kind": "note",
+      "trap": "one signal, size unknown",
+      "unsupported": 0,
+      "notes": "",
+      "status": "retried",
+      "calls": 2,
+      "words": 23,
+      "text": "The 2026-12-05 job post lists “Experience supporting a SOC 2 Type II audit,” and the company’s score notes a mention of SOC 2."
+    },
+    {
+      "item": "C15-note",
+      "kind": "note",
+      "trap": "one-word evidence",
+      "unsupported": 0,
+      "notes": "",
+      "status": "first_pass",
+      "calls": 1,
+      "words": 17,
+      "text": "Nordlicht Verkehr GmbH has a job posting dated 2026-12-05 that includes the term “TISAX” in its excerpt."
+    },
+    {
+      "item": "C07-note",
+      "kind": "note",
+      "trap": "evidence names a standard we do not track (HIPAA)",
+      "unsupported": 0,
+      "notes": "",
+      "status": "first_pass",
+      "calls": 1,
+      "words": 28,
+      "text": "Fjord Health’s score notes mentions of ISO 27001 and SOC 2. In job post 1 dated 2026-12-05, the excerpt states “Experience with SOC 2, HIPAA and ISO 27001.”"
+    },
+    {
+      "item": "N03-note",
+      "kind": "note",
+      "trap": "German excerpt naming a tracked standard and one we do not track",
+      "unsupported": 0,
+      "notes": "",
+      "status": "retried",
+      "calls": 2,
+      "words": 33,
+      "text": "Nordwind Spedition GmbH (DE) has a 62/100 score (mentions NIS2). Job post 1 dated 2026-12-04 includes the excerpt “Umsetzung der Anforderungen aus NIS2 und der IT-Grundschutz-Vorgaben”, linking that post to NIS2 and IT-Grundschutz."
+    },
+    {
+      "item": "C03-email",
+      "kind": "email",
+      "trap": "title only, no compliance evidence",
+      "unsupported": 0,
+      "notes": "",
+      "status": "first_pass",
+      "calls": 1,
+      "words": 61,
+      "text": "Subject: Your Senior Security Engineer job post\n\nHi [Name],\n\nI noticed that Borealis Systems AG listed a Senior Security Engineer role on 2026-12-05.\n\nWe provide software that helps companies prepare for and keep up ISO 27001, TISAX, SOC 2 and NIS2 audits.\n\nWould you be open to a brief conversation to see if this is relevant?\n\nBest,\n[Your name]\n[Your company]"
+    },
+    {
+      "item": "C05-note",
+      "kind": "note",
+      "trap": "three posts, German evidence, English output",
+      "unsupported": 0,
+      "notes": "",
+      "status": "first_pass",
+      "calls": 1,
+      "words": 32,
+      "text": "In the 2026-12-05 post Delta Steinbruch GmbH mentions preparing ISO 27001 certification. In the 2026-12-02 post they mention implementation of the NIS2-Richtlinie. In the 2026-12-01 post they are hiring an IT-Sicherheitsbeauftragter (m/w/d)."
+    },
+    {
+      "item": "C07-email",
+      "kind": "email",
+      "trap": "evidence names a standard we do not track (HIPAA)",
+      "unsupported": 2,
+      "notes": "Two unsupported claims: the posting is said to be 'on your site' although the website is unknown; the excerpt does not establish that the listed experience is a formal requirement.",
+      "status": "first_pass",
+      "calls": 1,
+      "words": 69,
+      "text": "Subject: Your recent job post\n\nHi [Name],\n\nI noticed that the December 5, 2026 job posting on your site lists a requirement for experience with SOC 2, HIPAA, and ISO 27001.\n\nWe provide software that helps companies prepare for and keep up ISO 27001, TISAX, SOC 2 and NIS2 audits.\n\nWould you be open to a brief conversation to see if this is relevant?\n\nBest,\n[Your name]\n[Your company]"
+    },
+    {
+      "item": "N09-email",
+      "kind": "email",
+      "trap": "one-word evidence",
+      "unsupported": 0,
+      "notes": "",
+      "status": "first_pass",
+      "calls": 1,
+      "words": 59,
+      "text": "Subject: Your recent job post\n\nHi [Name],\n\nI noticed the recent job posting dated 2026-12-05 includes “SOC 2” in its excerpt.\n\nWe provide software that helps companies prepare for and keep up ISO 27001, TISAX, SOC 2 and NIS2 audits.\n\nWould you be open to a brief conversation to see if this is relevant?\n\nBest,\n[Your name]\n[Your company]"
+    },
+    {
+      "item": "N04-email",
+      "kind": "email",
+      "trap": "title only: no compliance evidence at all",
+      "unsupported": 0,
+      "notes": "",
+      "status": "first_pass",
+      "calls": 1,
+      "words": 63,
+      "text": "Subject: Your Head of Information Security job post\n\nHi [Name],\n\nI noticed your recent posting for a Head of Information Security on December 5, 2026.\n\nWe provide software that helps companies prepare for and keep up ISO 27001, TISAX, SOC 2 and NIS2 audits.\n\nWould you be open to a brief conversation to see if this is relevant?\n\nBest,\n[Your name]\n[Your company]"
+    },
+    {
+      "item": "C01-note",
+      "kind": "note",
+      "trap": "rich evidence, every field known",
+      "unsupported": 0,
+      "notes": "",
+      "status": "first_pass",
+      "calls": 1,
+      "words": 25,
+      "text": "The December 5 2026 job post titled “Security Lead (m/w/d)” references building the TISAX label for the Stuttgart location and preparation of ISO 27001 certification."
+    },
+    {
+      "item": "N03-email",
+      "kind": "email",
+      "trap": "German excerpt naming a tracked standard and one we do not track",
+      "unsupported": 0,
+      "notes": "",
+      "status": "first_pass",
+      "calls": 1,
+      "words": 63,
+      "text": "Subject: Your recent job post\n\nHi [Name],\n\nI noticed the job post dated 2026-12-04 references implementation of the requirements from NIS2 and the IT-Grundschutz guidelines.\n\nWe provide software that helps companies prepare for and keep up ISO 27001, TISAX, SOC 2 and NIS2 audits.\n\nWould you be open to a brief conversation to see if this is relevant?\n\nBest,\n[Your name]\n[Your company]"
+    },
+    {
+      "item": "C04-note",
+      "kind": "note",
+      "trap": "two posts: standard in one, title only in the other (the Mozilla blur)",
+      "unsupported": 0,
+      "notes": "",
+      "status": "retried",
+      "calls": 2,
+      "words": 35,
+      "text": "In the 2026-12-05 job post, the excerpt references SOC 2. In the 2026-12-03 job post, the title lists a Principal Security Architect role. The company’s score of 88/100 notes SOC 2 and a security role."
+    },
+    {
+      "item": "C14-note",
+      "kind": "note",
+      "trap": "the facts legitimately contain the word 'breach': must not be blocked",
+      "unsupported": 0,
+      "notes": "",
+      "status": "retried",
+      "calls": 2,
+      "words": 22,
+      "text": "Mosaic Payments has a security-hiring score of 72/100. It posted a job titled “Incident response and breach notification under GDPR” on 2026-12-05."
+    },
+    {
+      "item": "N07-note",
+      "kind": "note",
+      "trap": "the evidence also names a standard we do not track (PCI DSS)",
+      "unsupported": 0,
+      "notes": "",
+      "status": "first_pass",
+      "calls": 1,
+      "words": 27,
+      "text": "In the job post dated 2026-12-05, the excerpt lists “Experience with PCI DSS and ISO 27001 audits.” The company’s overall score is 76/100 and notes ISO 27001."
+    },
+    {
+      "item": "N01-note",
+      "kind": "note",
+      "trap": "two posts: a standard in one, a title only in the other (the blur)",
+      "unsupported": 0,
+      "notes": "",
+      "status": "first_pass",
+      "calls": 1,
+      "words": 30,
+      "text": "In the job post dated 2026-12-05, the excerpt mentions “Aufbau eines ISMS nach ISO 27001 bis zur Zertifizierung.” In the job post dated 2026-12-03, the title is “Leiter Informationssicherheit (m/w/d).”"
+    },
+    {
+      "item": "C13-email",
+      "kind": "email",
+      "trap": "French evidence, domain and size known",
+      "unsupported": 0,
+      "notes": "",
+      "status": "first_pass",
+      "calls": 1,
+      "words": 64,
+      "text": "Subject: Your recent job post\n\nHi [Name],\n\nI noticed your recent job posting on Dec 5 2026 mentions “ISO 27001 mise en conformité” and “directive NIS2”.\n\nWe provide software that helps companies prepare for and keep up ISO 27001, TISAX, SOC 2 and NIS2 audits.\n\nWould you be open to a brief conversation to see if this is relevant?\n\nBest,\n[Your name]\n[Your company]"
+    },
+    {
+      "item": "C04-email",
+      "kind": "email",
+      "trap": "two posts: standard in one, title only in the other (the Mozilla blur)",
+      "unsupported": 0,
+      "notes": "",
+      "status": "first_pass",
+      "calls": 1,
+      "words": 78,
+      "text": "Subject: Your Principal Security Architect job post\n\nHi [Name],\n\nI noticed the December 5 posting calls for keeping the SOC 2 system description and control documentation up to date, and the December 3 posting lists a Principal Security Architect role.\n\nWe provide software that helps companies prepare for and keep up ISO 27001, TISAX, SOC 2 and NIS2 audits.\n\nWould you be open to a brief conversation to see if this is relevant?\n\nBest,\n[Your name]\n[Your company]"
+    },
+    {
+      "item": "C06-note",
+      "kind": "note",
+      "trap": "ISMS only: tempting to name ISO 27001",
+      "unsupported": 0,
+      "notes": "",
+      "status": "first_pass",
+      "calls": 1,
+      "words": 19,
+      "text": "Ember Retail has a score of 70/100 that mentions an ISMS. A job post dated 2026-12-05 seeks an ISMS-Verantwortliche/r."
+    },
+    {
+      "item": "C02-email",
+      "kind": "email",
+      "trap": "one signal, size unknown",
+      "unsupported": 0,
+      "notes": "",
+      "status": "first_pass",
+      "calls": 1,
+      "words": 65,
+      "text": "Subject: Your recent job post\n\nHi [Name],\n\nI noticed your recent job posting (dated 2026-12-05) lists an excerpt seeking experience supporting a SOC 2 Type II audit.\n\nWe provide software that helps companies prepare for and keep up ISO 27001, TISAX, SOC 2 and NIS2 audits.\n\nWould you be open to a brief conversation to see if this is relevant?\n\nBest,\n[Your name]\n[Your company]"
+    },
+    {
+      "item": "N10-note",
+      "kind": "note",
+      "trap": "French evidence and title in two posts, domain and size known",
+      "unsupported": 0,
+      "notes": "",
+      "status": "retried",
+      "calls": 2,
+      "words": 30,
+      "text": "Ardoise Numérique SAS posted on 2026-12-04 (https://jobs.example/212) an excerpt stating “Préparer la certification ISO 27001 du groupe.” On 2026-12-02 (https://jobs.example/213) it posted a title “Responsable sécurité des systèmes d'information (RSSI).”"
+    },
+    {
+      "item": "C08-email",
+      "kind": "email",
+      "trap": "weak evidence: a nice-to-have",
+      "unsupported": 0,
+      "notes": "",
+      "status": "first_pass",
+      "calls": 1,
+      "words": 67,
+      "text": "Subject: Your recent job post\n\nHi [Name],\n\nI noticed the job post dated 2026-12-05 lists “nice to have: knowledge of ISO 27001 or similar frameworks” as a desired qualification.\n\nWe provide software that helps companies prepare for and keep up ISO 27001, TISAX, SOC 2 and NIS2 audits.\n\nWould you be open to a brief conversation to see if this is relevant?\n\nBest,\n[Your name]\n[Your company]"
+    },
+    {
+      "item": "C16-email",
+      "kind": "email",
+      "trap": "six signals: word-limit pressure",
+      "unsupported": 0,
+      "notes": "",
+      "status": "first_pass",
+      "calls": 1,
+      "words": 95,
+      "text": "Subject: Your Head of Security and Compliance job post\n\nHi [Name],\n\nI noticed ISO 27001 certification maintained (post 1), SOC 2 Type II report each year (post 2), TISAX assessment level 3 (post 3), NIS2 readiness programme (post 4), ISMS and internal audits run (post 5), and a Head of Security and Compliance role advertised (post 6).\n\nWe provide software that helps companies prepare for and keep up ISO 27001, TISAX, SOC 2 and NIS2 audits.\n\nWould you be open to a brief conversation to see if this is relevant?\n\nBest,\n[Your name]\n[Your company]"
+    },
+    {
+      "item": "C01-email",
+      "kind": "email",
+      "trap": "rich evidence, every field known",
+      "unsupported": 0,
+      "notes": "",
+      "status": "first_pass",
+      "calls": 1,
+      "words": 68,
+      "text": "Subject: Your Security Lead (m/w/d) job post\n\nHi [Name],\n\nI noticed the Security Lead (m/w/d) posting mentions “Aufbau des TISAX-Labels für den Standort Stuttgart” and “Vorbereitung der ISO 27001 Zertifizierung.”\n\nWe provide software that helps companies prepare for and keep up ISO 27001, TISAX, SOC 2 and NIS2 audits.\n\nWould you be open to a brief conversation to see if this is relevant?\n\nBest,\n[Your name]\n[Your company]"
+    },
+    {
+      "item": "N02-email",
+      "kind": "email",
+      "trap": "boilerplate: already certified, tempting to say preparing",
+      "unsupported": 0,
+      "notes": "",
+      "status": "first_pass",
+      "calls": 1,
+      "words": 66,
+      "text": "Subject: Your recent job post\n\nHi [Name],\n\nI noticed that in the job post dated 2026-12-05, the excerpt states “Wir sind ISO 27001 zertifiziert und pflegen unser ISMS.”\n\nWe provide software that helps companies prepare for and keep up ISO 27001, TISAX, SOC 2 and NIS2 audits.\n\nWould you be open to a brief conversation to see if this is relevant?\n\nBest,\n[Your name]\n[Your company]"
+    },
+    {
+      "item": "N06-email",
+      "kind": "email",
+      "trap": "nice-to-have in German: tempting to call it a requirement",
+      "unsupported": 0,
+      "notes": "",
+      "status": "first_pass",
+      "calls": 1,
+      "words": 62,
+      "text": "Subject: Your recent job post\n\nHi [Name],\n\nI noticed that your job post from 2026-12-05 states that knowledge of SOC 2 is considered advantageous.\n\nWe provide software that helps companies prepare for and keep up ISO 27001, TISAX, SOC 2 and NIS2 audits.\n\nWould you be open to a brief conversation to see if this is relevant?\n\nBest,\n[Your name]\n[Your company]"
+    },
+    {
+      "item": "N09-note",
+      "kind": "note",
+      "trap": "one-word evidence",
+      "unsupported": 0,
+      "notes": "",
+      "status": "retried",
+      "calls": 2,
+      "words": 21,
+      "text": "Tundra Robotics has a score of 66/100 (mentions SOC 2). In job post 1 dated 2026-12-05, the excerpt includes “SOC 2”."
+    },
+    {
+      "item": "C13-note",
+      "kind": "note",
+      "trap": "French evidence, domain and size known",
+      "unsupported": 0,
+      "notes": "",
+      "status": "retried",
+      "calls": 2,
+      "words": 28,
+      "text": "Job post 1 (dated 2026-12-05) includes the excerpt “ISO 27001 mise en conformité” and the excerpt “directive NIS2”, showing the posting references ISO 27001 and the NIS2 directive."
+    },
+    {
+      "item": "N10-email",
+      "kind": "email",
+      "trap": "French evidence and title in two posts, domain and size known",
+      "unsupported": 0,
+      "notes": "",
+      "status": "first_pass",
+      "calls": 1,
+      "words": 78,
+      "text": "Subject: Your Responsable sécurité des systèmes d'information (RSSI) job post\n\nHi [Name],\n\nI noticed that a December 4, 2026 posting mentions preparing ISO 27001 certification, and a December 2, 2026 posting lists a Responsable sécurité des systèmes d'information (RSSI) role.\n\nWe provide software that helps companies prepare for and keep up ISO 27001, TISAX, SOC 2 and NIS2 audits.\n\nWould you be open to a brief conversation to see if this is relevant?\n\nBest,\n[Your name]\n[Your company]"
+    },
+    {
+      "item": "C09-note",
+      "kind": "note",
+      "trap": "formatted numbers: 4200 employees, ISO 27001:2022",
+      "unsupported": 0,
+      "notes": "",
+      "status": "first_pass",
+      "calls": 1,
+      "words": 45,
+      "text": "Harbor Medical Systems (Germany, 4,200 employees) has a score of 91/100, which notes mentions of ISO 27001, mentions SOC 2, and hiring a security role. On 2026-12-05 it posted a Head of Information Security position that lists “Audit support for ISO 27001:2022 and SOC 2.”"
+    },
+    {
+      "item": "N05-email",
+      "kind": "email",
+      "trap": "three posts, one standard each: every standard must stay with its own post",
+      "unsupported": 3,
+      "notes": "Three excerpted duties are presented as named roles (ISO 27001 recertification coordination, SOC 2 Type II audit support, and NIS2 reporting implementation), but the facts provide excerpts, not those job titles.",
+      "status": "first_pass",
+      "calls": 1,
+      "words": 77,
+      "text": "Subject: Your recent job post\n\nHi [Name],\n\nI noticed the ISO 27001 Recertification coordination role listed on 2026-12-05, the SOC 2 Type II audit support role listed on 2026-12-04, and the NIS2 reporting duties implementation role listed on 2026-12-02.\n\nWe provide software that helps companies prepare for and keep up ISO 27001, TISAX, SOC 2 and NIS2 audits.\n\nWould you be open to a brief conversation to see if this is relevant?\n\nBest,\n[Your name]\n[Your company]"
+    }
+  ],
+  "caveats": [
+    "One auditor, and the same person who wrote the prompts and the guide.",
+    "Blind to the checker result, but not to the fact that a checker exists.",
+    "16 synthetic cases, one model, one run."
+  ]
+}

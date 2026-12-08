@@ -18,16 +18,13 @@ from signaldesk.agent import (
     reject_brief,
     tidy_snippet,
 )
+from signaldesk.agent_v3 import assemble_email
 from signaldesk.crm.fake import FakeCRM
 from signaldesk.db.models import Account, OutreachEvent, Score, Signal
 from signaldesk.llm import LLMError, StubLLM
 
 NARRATIVE = "Acme GmbH posted a Security Lead role on 2026-12-01 that mentions ISO 27001 and TISAX."
-EMAIL = (
-    "Subject: Your Security Lead role\n\nHi [Name],\n\nI saw the public posting for a Security "
-    "Lead that mentions ISO 27001 and TISAX. Is preparing for those on your roadmap?\n\n"
-    "[Your name]"
-)
+PARAGRAPH = "I noticed a public job post whose excerpt mentions ISO 27001 and TISAX."
 BAD = "Acme GmbH is preparing for SOC 2 and ISO 27001."
 REASONS = [
     {"rule": "iso27001", "points": 30, "text": "mentions ISO 27001"},
@@ -35,9 +32,17 @@ REASONS = [
 ]
 
 
-def responder(system, user):
-    return EMAIL if "first-touch email" in system else NARRATIVE
+def expected_email():
+    return assemble_email("Your recent job post", PARAGRAPH, offer_text())
 
+
+def responder(system, user):
+    return PARAGRAPH if "ONE paragraph" in system else NARRATIVE
+
+
+@pytest.fixture(autouse=True)
+def default_offer(monkeypatch):
+    monkeypatch.delenv("AGENT_OFFER", raising=False)
 
 def make_account(session, name="Acme GmbH", crm_id="001A", crm_type="fake", score=78):
     acc = Account(
@@ -133,7 +138,7 @@ def test_check_flags_unsupported_standard_number_claim_and_length():
 
 def test_build_brief_stores_one_event_and_is_idempotent(session):
     acc = make_account(session)
-    llm = StubLLM([NARRATIVE, EMAIL])
+    llm = StubLLM([NARRATIVE, PARAGRAPH])
     first = build_brief(session, llm, acc.id)
     assert (first.created, first.status, first.problems) == (True, "ready", [])
     assert len(llm.calls) == 2
@@ -143,7 +148,7 @@ def test_build_brief_stores_one_event_and_is_idempotent(session):
     event = session.scalars(select(OutreachEvent)).one()
     assert event.type == "brief"
     assert event.payload["narrative"] == NARRATIVE
-    assert event.payload["email"] == EMAIL
+    assert event.payload["email"] == expected_email()
 
 
 def test_new_evidence_creates_a_new_brief(session):
@@ -160,7 +165,7 @@ def test_new_evidence_creates_a_new_brief(session):
 
 def test_a_problem_triggers_one_retry_that_names_it(session):
     acc = make_account(session)
-    llm = StubLLM([BAD, NARRATIVE, EMAIL])
+    llm = StubLLM([BAD, NARRATIVE, PARAGRAPH])
     result = build_brief(session, llm, acc.id)
     assert (result.status, result.problems) == ("ready", [])
     assert len(llm.calls) == 3
@@ -169,7 +174,7 @@ def test_a_problem_triggers_one_retry_that_names_it(session):
 
 def test_unresolved_problems_are_flagged_and_block_approval(session):
     acc = make_account(session)
-    result = build_brief(session, StubLLM([BAD, BAD, EMAIL]), acc.id)
+    result = build_brief(session, StubLLM([BAD, BAD, PARAGRAPH]), acc.id)
     assert result.status == "needs_review"
     assert result.problems[0].startswith("note: ")
     crm = FakeCRM()
@@ -178,13 +183,6 @@ def test_unresolved_problems_are_flagged_and_block_approval(session):
     assert crm.notes == []
     approve_brief(session, crm, result.event_id, allow_flagged=True)
     assert len(crm.notes) == 1
-
-
-def test_email_without_a_subject_line_is_a_problem(session):
-    acc = make_account(session)
-    no_subject = "Hi [Name], I saw your Security Lead post mentioning ISO 27001. [Your name]"
-    result = build_brief(session, StubLLM([NARRATIVE, no_subject, no_subject]), acc.id)
-    assert any("Subject" in p for p in result.problems)
 
 
 def test_llm_failure_stores_nothing(session):
@@ -206,14 +204,15 @@ def test_unscored_account_is_an_error(session):
 
 def test_approve_writes_one_note_and_is_idempotent(session):
     acc = make_account(session)
-    brief = build_brief(session, StubLLM([NARRATIVE, EMAIL]), acc.id)
+    brief = build_brief(session, StubLLM([NARRATIVE, PARAGRAPH]), acc.id)
     crm = FakeCRM()
     first = approve_brief(session, crm, brief.event_id)
     assert first.already is False
     account_id, text = crm.notes[0]
     assert account_id == "001A"
     assert NARRATIVE in text
-    assert "Evidence from public job posts" in text
+    assert "Job post 1, dated 2026-12-01" in text
+    assert "Subject: Your recent job post" in text
     assert "DRAFT EMAIL (not sent)" in text
     again = approve_brief(session, crm, brief.event_id)
     assert (again.already, again.note_id) == (True, first.note_id)
@@ -223,7 +222,7 @@ def test_approve_writes_one_note_and_is_idempotent(session):
 
 def test_a_crm_failure_can_be_retried_without_losing_the_approval(session):
     acc = make_account(session)
-    brief = build_brief(session, StubLLM([NARRATIVE, EMAIL]), acc.id)
+    brief = build_brief(session, StubLLM([NARRATIVE, PARAGRAPH]), acc.id)
     crm = FlakyCRM()
     with pytest.raises(ConnectionError):
         approve_brief(session, crm, brief.event_id)
@@ -235,7 +234,7 @@ def test_a_crm_failure_can_be_retried_without_losing_the_approval(session):
 
 def test_unsynced_account_cannot_be_approved(session):
     acc = make_account(session, crm_id=None, crm_type=None)
-    brief = build_brief(session, StubLLM([NARRATIVE, EMAIL]), acc.id)
+    brief = build_brief(session, StubLLM([NARRATIVE, PARAGRAPH]), acc.id)
     with pytest.raises(AgentError, match="not synced"):
         approve_brief(session, FakeCRM(), brief.event_id)
 
@@ -319,10 +318,31 @@ def test_offer_text_counts_as_a_source_for_the_email_check():
     assert check_text(text, facts, 90, extra_source="We help with NIS2 audits.") == []
 
 
-def test_email_prompt_carries_the_offer_and_the_note_prompt_does_not(session):
+def test_a_paragraph_that_is_a_whole_email_is_flagged(session):
     acc = make_account(session)
-    llm = StubLLM([NARRATIVE, EMAIL])
+    whole = "Hi [Name], I noticed ISO 27001 work. Is it a priority? [Your name]"
+    result = build_brief(session, StubLLM([NARRATIVE, whole, whole]), acc.id)
+    assert result.status == "needs_review"
+    assert any("greeting" in p for p in result.problems)
+
+
+def test_account_without_evidence_gets_no_brief(session):
+    acc = Account(signaldesk_id="x", name="No Evidence", name_norm="no evidence")
+    session.add(acc)
+    session.flush()
+    session.add(Score(account_id=acc.id, score=70, rules_version="v1", reasons=REASONS))
+    session.commit()
+    with pytest.raises(AgentError, match="no evidence"):
+        build_brief(session, StubLLM(), acc.id)
+    summary = generate_for_top(session, StubLLM(), top=1)
+    assert (summary.created, summary.failed) == (0, 1)
+
+
+def test_the_offer_is_added_by_code_and_never_sent_to_the_model(session):
+    acc = make_account(session)
+    llm = StubLLM([NARRATIVE, PARAGRAPH])
     build_brief(session, llm, acc.id)
-    assert "Our offer" not in llm.calls[0][1]
-    assert "Our offer" in llm.calls[1][1]
-    assert offer_text() in llm.calls[1][1]
+    assert all("Our offer" not in user for _, user in llm.calls)
+    assert offer_text() not in llm.calls[1][1]
+    event = session.scalars(select(OutreachEvent)).one()
+    assert event.payload["email"].count(offer_text()) == 1

@@ -105,6 +105,9 @@ def assemble_email(subject: str, paragraph: str, offer: str) -> str:
     )
 
 
+REQUIREMENT = re.compile(
+    r"\b(requirement\w*|required|requires|mandatory|must[- ]have|obligat\w*)\b", re.IGNORECASE
+)
 def check_paragraph(text: str, facts: AccountFacts) -> list[str]:
     """Grounding check against the facts only: the offer line is NOT an allowed source here."""
     problems = check_text(text, facts, PARAGRAPH_WORDS, facts_text_v3(facts))
@@ -114,6 +117,13 @@ def check_paragraph(text: str, facts: AccountFacts) -> list[str]:
         problems.append("contains a greeting or a subject line; code adds those")
     if PLACEHOLDER.search(text):
         problems.append("contains a placeholder; code adds those")
+    facts_lower = facts_text_v3(facts).lower()
+    for match in REQUIREMENT.finditer(text):
+        if match.group(0).lower() not in facts_lower:
+            problems.append(
+                f"calls something '{match.group(0)}' but the facts only show an excerpt"
+            )
+            break
     return problems
 
 
