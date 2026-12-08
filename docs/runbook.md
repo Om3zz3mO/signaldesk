@@ -25,3 +25,14 @@ Update them in Codespaces secrets, Actions secrets and the Render environment.
 ## Scheduled workflow
 Scheduled workflows in public repos can be disabled after a period without repository
 activity (verify the current rule). If the daily run stops, re-enable it in the Actions tab.
+
+## Dependencies
+- Deploys and CI install from `requirements.txt` and `requirements-dev.txt` (exact versions,
+  resolved for Python 3.11, the version Render and CI use).
+- To update: add `--upgrade` to the two `uv pip compile` lines in `.github/workflows/lock.yml`,
+  run it from the Actions tab (it commits the new files), pull, run the tests, push.
+  The Codespace cannot reach PyPI through `uv`, which is why the lock is built on GitHub.
+- After adding a dependency to `pyproject.toml`, rerun that workflow; `tests/test_lockfiles.py`
+  fails if you forget.
+- The weekly "Dependency drift" workflow tests the newest releases; a red run means an upstream
+  release broke something, not that production is affected.
