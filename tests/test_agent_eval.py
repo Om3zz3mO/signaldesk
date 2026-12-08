@@ -102,6 +102,7 @@ def test_summarize_counts_each_outcome():
     assert note == {
         "texts": 6, "errors": 1, "first_pass": 3, "retried": 2, "still_flagged": 1,
         "missing_evidence": 1, "forbidden_wording": 1, "clean": 2, "avg_words": 50.0,
+        "skipped": 0
     }
     assert summarize(results)["email"]["texts"] == 0
 

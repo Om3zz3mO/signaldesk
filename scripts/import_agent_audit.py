@@ -4,6 +4,7 @@ import sys
 from pathlib import Path
 
 from signaldesk.agent_audit import join_audit, read_audit_sheet, summarize_audit
+from signaldesk.agent_cases_v3 import NEW_CASES
 from signaldesk.agent_eval import CASES, STANDARD_NAMES, forbidden_terms_in
 from signaldesk.evaluate import wilson
 
@@ -22,6 +23,7 @@ def main() -> int:
     parser.add_argument("path", nargs="?", default="data/agent_audit_v2_completed.xlsx")
     parser.add_argument("--eval", default="docs/agent_eval_v2.json")
     parser.add_argument("--partial", action="store_true", help="analyse only the audited rows")
+    parser.add_argument("--out", default=str(OUT))
     args = parser.parse_args()
 
     payload = json.loads(Path(args.eval).read_text(encoding="utf-8"))
@@ -49,6 +51,12 @@ def main() -> int:
             f"{kind}: {b['texts']} texts, {b['with_unsupported']} with unsupported "
             f"statements, {b['unsupported_total']} statements in total"
         )
+    for prefix, name in (("N", "fresh cases"), ("C", "original 16 (seen)")):
+        for kind in ("note", "email"):
+            rows = [r for r in records if r["item"].startswith(prefix) and r["kind"] == kind]
+            if rows:
+                bad = sum(r["unsupported"] > 0 for r in rows)
+                print(f"{name} {kind}s: {share(bad, len(rows))} with unsupported statements")
     passed, flagged = summary["checker_passed"], summary["checker_flagged"]
     print(
         f"\nThe checker passed {passed['texts']} texts. Of those, "
@@ -66,11 +74,11 @@ def main() -> int:
     for t in retried:
         print(f"  {t['item']} ({t['trap']}): {t['calls']} calls; {t['problems'] or 'passed'}")
 
-    case_by_id = {c.id: c for c in CASES}
+    case_by_id = {c.id: c for c in CASES + NEW_CASES}
     before = after = 0
     still_flagged = []
     for t in texts:
-        if t.get("error"):
+        if t.get("error") or t.get("skipped"):
             continue
         before += bool(t["forbidden"])
         is_email = t["item"].endswith("-email")
@@ -111,8 +119,11 @@ def main() -> int:
             "16 synthetic cases, one model, one run.",
         ],
     }
-    OUT.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"\nWrote {OUT} (synthetic texts only)")
+    Path(args.out).write_text(
+        json.dumps(result, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
+    print(f"\nWrote {args.out} (synthetic texts only)")
     return 0
 
 

@@ -2,12 +2,12 @@ import random
 import re
 import time
 from dataclasses import dataclass
-from pathlib import Path
 
 from openpyxl import Workbook
 from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.utils import get_column_letter
 
+from signaldesk import agent_v3 as v3
 from signaldesk.agent import (
     EMAIL_SYSTEM,
     EMAIL_WORDS,
@@ -205,6 +205,7 @@ class TextResult:
     missing: list[str]
     forbidden: list[str]
     words: int
+    skipped: bool = False
 
     @property
     def item(self) -> str:
@@ -246,16 +247,23 @@ def forbidden_terms_in(text: str, terms, offer: str | None = None, ignore=()) ->
     return [t for t in terms if t not in ignore and forbidden_hit(scrubbed, t)]
 
 
-def run_one(inner: LLMClient, case: EvalCase, kind: str) -> TextResult:
+def run_one(inner: LLMClient, case: EvalCase, kind: str, version: str = "v2") -> TextResult:
     llm = CountingLLM(inner)
-    if kind == "note":
-        system, limit, subject, offer = NARRATIVE_SYSTEM, NARRATIVE_WORDS, False, None
-    else:
-        system, limit, subject, offer = EMAIL_SYSTEM, EMAIL_WORDS, True, offer_text()
+    offer = offer_text() if kind == "email" else None
+    if version == "v3" and not case.facts.signals:
+        return TextResult(case.id, kind, "", [], 0, "", [], [], 0, skipped=True)
     try:
-        text, problems = generate_checked(
-            llm, system, case.facts, limit, require_subject=subject, offer=offer
-        )
+        if version == "v3":
+            generate = v3.generate_note if kind == "note" else v3.generate_email
+            text, problems = generate(llm, case.facts)
+        elif kind == "note":
+            text, problems = generate_checked(
+                llm, NARRATIVE_SYSTEM, case.facts, NARRATIVE_WORDS
+            )
+        else:
+            text, problems = generate_checked(
+                llm, EMAIL_SYSTEM, case.facts, EMAIL_WORDS, require_subject=True, offer=offer
+            )
     except LLMError as exc:
         return TextResult(case.id, kind, "", [], llm.calls, str(exc)[:200], [], [], 0)
     missing = [t for t in case.must_mention if not mentions(text, t)]
@@ -266,7 +274,12 @@ def run_one(inner: LLMClient, case: EvalCase, kind: str) -> TextResult:
 
 
 def run_eval(
-    llm: LLMClient, cases, pause: float = 0.0, sleep=time.sleep, max_consecutive_errors: int = 3
+    llm: LLMClient,
+    cases,
+    pause: float = 0.0,
+    sleep=time.sleep,
+    max_consecutive_errors: int = 3,
+    version: str = "v2",
 ) -> list[TextResult]:
     results: list[TextResult] = []
     consecutive = 0
@@ -274,7 +287,7 @@ def run_eval(
         for kind in ("note", "email"):
             if results and pause > 0:
                 sleep(pause)
-            result = run_one(llm, case, kind)
+            result = run_one(llm, case, kind, version)
             results.append(result)
             consecutive = consecutive + 1 if result.error else 0
             if consecutive >= max_consecutive_errors:
@@ -286,10 +299,12 @@ def summarize(results: list[TextResult]) -> dict[str, dict]:
     summary = {}
     for kind in ("note", "email"):
         rows = [r for r in results if r.kind == kind]
-        ok = [r for r in rows if not r.error]
+        skipped = sum(r.skipped for r in rows)
+        ok = [r for r in rows if not r.error and not r.skipped]
         summary[kind] = {
             "texts": len(rows),
-            "errors": len(rows) - len(ok),
+            "skipped": skipped,
+            "errors": len(rows) - len(ok) - skipped,
             "first_pass": sum(r.calls == 1 for r in ok),
             "retried": sum(r.calls > 1 for r in ok),
             "still_flagged": sum(bool(r.problems) for r in ok),
@@ -333,10 +348,10 @@ def audit_guide() -> list[tuple[str, str]]:
 
 
 def build_audit_workbook(
-    results: list[TextResult], cases: list[EvalCase], path: Path, seed: int = 5
-) -> None:
+    results, cases, path, seed=5, facts_fn=render_facts
+    ) -> None:
     by_id = {c.id: c for c in cases}
-    rows = [r for r in results if not r.error]
+    rows = [r for r in results if not r.error and not r.skipped]
     random.Random(seed).shuffle(rows)
 
     wb = Workbook()
@@ -353,7 +368,7 @@ def build_audit_workbook(
         cell.fill = input_fill if name in ("unsupported", "notes") else header_fill
         ws.column_dimensions[get_column_letter(index)].width = width
     for row_number, r in enumerate(rows, start=2):
-        values = [r.item, r.kind, render_facts(by_id[r.case_id].facts), r.text, None, None]
+        values = [r.item, r.kind, facts_fn(by_id[r.case_id].facts), r.text, None, None]
         for index, value in enumerate(values, start=1):
             cell = ws.cell(row=row_number, column=index)
             _set_text(cell, value)

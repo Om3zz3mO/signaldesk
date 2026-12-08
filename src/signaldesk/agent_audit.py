@@ -69,7 +69,7 @@ class AuditJoin:
 
 
 def join_audit(rows: list[dict], texts: list[dict]) -> AuditJoin:
-    by_item = {t["item"]: t for t in texts if not t.get("error")}
+    by_item = {t["item"]: t for t in texts if not t.get("error") and not t.get("skipped")}
     result = AuditJoin()
     seen: set[str] = set()
     for row in rows:
