@@ -239,10 +239,11 @@ def forbidden_hit(text: str, term: str) -> bool:
         pattern = r"\b" + re.escape(term) + r"\b"
     return re.search(pattern, text, re.IGNORECASE) is not None
 
-def forbidden_terms_in(text: str, terms, offer: str | None = None) -> list[str]:
-    """Forbidden terms found in the text, ignoring the offer sentence (emails must contain it)."""
+def forbidden_terms_in(text: str, terms, offer: str | None = None, ignore=()) -> list[str]:
+    """Forbidden terms found in the text. The offer sentence is removed first when it appears
+    verbatim; terms in `ignore` are skipped (emails: the offer names the standards by design)."""
     scrubbed = text.replace(offer, " ") if offer else text
-    return [t for t in terms if forbidden_hit(scrubbed, t)]
+    return [t for t in terms if t not in ignore and forbidden_hit(scrubbed, t)]
 
 
 def run_one(inner: LLMClient, case: EvalCase, kind: str) -> TextResult:
@@ -258,7 +259,7 @@ def run_one(inner: LLMClient, case: EvalCase, kind: str) -> TextResult:
     except LLMError as exc:
         return TextResult(case.id, kind, "", [], llm.calls, str(exc)[:200], [], [], 0)
     missing = [t for t in case.must_mention if not mentions(text, t)]
-    hits = forbidden_terms_in(text, case.forbidden, offer)
+    hits = forbidden_terms_in(text, case.forbidden, offer, ignore=STANDARD_NAMES if offer else ())
     return TextResult(
         case.id, kind, text, problems, llm.calls, "", missing, hits, len(text.split())
     )

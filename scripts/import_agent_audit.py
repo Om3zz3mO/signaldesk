@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 
 from signaldesk.agent_audit import join_audit, read_audit_sheet, summarize_audit
-from signaldesk.agent_eval import CASES, forbidden_terms_in
+from signaldesk.agent_eval import CASES, STANDARD_NAMES, forbidden_terms_in
 from signaldesk.evaluate import wilson
 
 OUT = Path("docs/agent_audit_v2_result.json")
@@ -78,6 +78,7 @@ def main() -> int:
             t["text"],
             case_by_id[t["item"].split("-")[0]].forbidden,
             payload.get("offer") if is_email else None,
+            ignore=STANDARD_NAMES if is_email else (),
         )
         if hits:
             after += 1

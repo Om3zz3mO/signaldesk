@@ -139,3 +139,11 @@ def test_offer_line_standards_are_not_counted_as_forbidden_wording():
     sloppy = email + " Many firms pursue ISO certification."
     assert forbidden_terms_in(sloppy, ("ISO", "SOC", "certif*"), offer) == ["ISO", "certif*"]
     assert forbidden_terms_in(email, ("ISO",), None) == ["ISO"]
+
+
+def test_standard_names_are_ignored_for_emails_but_other_terms_still_count():
+    offer = "We help with ISO 27001 and SOC 2 audits."
+    text = "Subject: Hi\n\nWe do help with ISO 27001, and your startup looks promising."
+    # the model rewrote the offer sentence, so exact removal cannot work
+    assert forbidden_terms_in(text, ("ISO", "startup"), offer, ignore=("ISO",)) == ["startup"]
+    assert forbidden_terms_in(text, ("ISO", "startup"), offer) == ["ISO", "startup"]
