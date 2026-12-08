@@ -7,6 +7,7 @@ from signaldesk.agent_eval import (
     TextResult,
     build_audit_workbook,
     forbidden_hit,
+    forbidden_terms_in,
     mentions,
     run_eval,
     summarize,
@@ -129,3 +130,12 @@ def test_audit_workbook_is_shuffled_blind_and_empty(tmp_path):
     )
     assert "SECRET-PROBLEM" not in everything
     assert not any(c.trap in everything for c in CASES)
+
+
+def test_offer_line_standards_are_not_counted_as_forbidden_wording():
+    offer = "We help with ISO 27001 and SOC 2 audits."
+    email = f"Subject: Hi\n\nI saw your Security Engineer post. {offer}\n\nIs this relevant?"
+    assert forbidden_terms_in(email, ("ISO", "SOC", "certif*"), offer) == []
+    sloppy = email + " Many firms pursue ISO certification."
+    assert forbidden_terms_in(sloppy, ("ISO", "SOC", "certif*"), offer) == ["ISO", "certif*"]
+    assert forbidden_terms_in(email, ("ISO",), None) == ["ISO"]

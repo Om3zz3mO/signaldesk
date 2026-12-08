@@ -239,6 +239,11 @@ def forbidden_hit(text: str, term: str) -> bool:
         pattern = r"\b" + re.escape(term) + r"\b"
     return re.search(pattern, text, re.IGNORECASE) is not None
 
+def forbidden_terms_in(text: str, terms, offer: str | None = None) -> list[str]:
+    """Forbidden terms found in the text, ignoring the offer sentence (emails must contain it)."""
+    scrubbed = text.replace(offer, " ") if offer else text
+    return [t for t in terms if forbidden_hit(scrubbed, t)]
+
 
 def run_one(inner: LLMClient, case: EvalCase, kind: str) -> TextResult:
     llm = CountingLLM(inner)
@@ -253,10 +258,9 @@ def run_one(inner: LLMClient, case: EvalCase, kind: str) -> TextResult:
     except LLMError as exc:
         return TextResult(case.id, kind, "", [], llm.calls, str(exc)[:200], [], [], 0)
     missing = [t for t in case.must_mention if not mentions(text, t)]
-    hits = [t for t in case.forbidden if forbidden_hit(text, t)]
+    hits = forbidden_terms_in(text, case.forbidden, offer)
     return TextResult(
-        case.id, kind, text, problems, llm.calls, "",
-        missing, hits, len(text.split())
+        case.id, kind, text, problems, llm.calls, "", missing, hits, len(text.split())
     )
 
 
