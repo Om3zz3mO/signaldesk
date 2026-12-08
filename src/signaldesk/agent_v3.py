@@ -37,6 +37,10 @@ EMAIL_SYSTEM = (
 GREETING = re.compile(r"^\s*(hi|hello|dear|hey)\b", re.IGNORECASE)
 PLACEHOLDER = re.compile(r"\[(name|your name|your company)\]", re.IGNORECASE)
 
+REQUIREMENT = re.compile(
+    r"\b(requirement\w*|required|requires|mandatory|must[- ]have|obligat\w*)\b", re.IGNORECASE
+)
+
 
 @dataclass(frozen=True)
 class PostFacts:
@@ -60,7 +64,7 @@ def group_posts(signals) -> list[PostFacts]:
     ]
 
 
-def facts_text_v3(f: AccountFacts) -> str:
+def facts_text_v3(f: AccountFacts, show_urls: bool = True) -> str:
     employees = f.employee_count if f.employee_count is not None else "unknown"
     lines = [
         f"Company: {f.name}",
@@ -73,7 +77,7 @@ def facts_text_v3(f: AccountFacts) -> str:
     if not posts:
         lines.append("Job posts: none recorded")
     for number, post in enumerate(posts, start=1):
-        where = f" {post.url}" if post.url else ""
+        where = f" {post.url}" if post.url and show_urls else ""
         lines.append(f"Job post {number}, dated {post.date}{where}:")
         for s in post.signals:
             label = "title" if s.type == "security_role" else f"excerpt ({s.type})"
@@ -82,7 +86,7 @@ def facts_text_v3(f: AccountFacts) -> str:
 
 
 def user_prompt_v3(f: AccountFacts) -> str:
-    return f"Facts:\n{facts_text_v3(f)}\n\nWrite it now."
+    return f"Facts:\n{facts_text_v3(f, show_urls=False)}\n\nWrite it now."
 
 
 def build_subject(facts: AccountFacts) -> str:
@@ -105,9 +109,14 @@ def assemble_email(subject: str, paragraph: str, offer: str) -> str:
     )
 
 
-REQUIREMENT = re.compile(
-    r"\b(requirement\w*|required|requires|mandatory|must[- ]have|obligat\w*)\b", re.IGNORECASE
-)
+def requirement_problems(text: str, facts: AccountFacts) -> list[str]:
+    facts_lower = facts_text_v3(facts).lower()
+    for match in REQUIREMENT.finditer(text):
+        if match.group(0).lower() not in facts_lower:
+            return [f"calls something '{match.group(0)}' but the facts only show an excerpt"]
+    return []
+
+
 def check_paragraph(text: str, facts: AccountFacts) -> list[str]:
     """Grounding check against the facts only: the offer line is NOT an allowed source here."""
     problems = check_text(text, facts, PARAGRAPH_WORDS, facts_text_v3(facts))
@@ -117,14 +126,7 @@ def check_paragraph(text: str, facts: AccountFacts) -> list[str]:
         problems.append("contains a greeting or a subject line; code adds those")
     if PLACEHOLDER.search(text):
         problems.append("contains a placeholder; code adds those")
-    facts_lower = facts_text_v3(facts).lower()
-    for match in REQUIREMENT.finditer(text):
-        if match.group(0).lower() not in facts_lower:
-            problems.append(
-                f"calls something '{match.group(0)}' but the facts only show an excerpt"
-            )
-            break
-    return problems
+    return problems + requirement_problems(text, facts)
 
 
 def generate_checked_v3(llm: LLMClient, system: str, facts: AccountFacts, check, max_tokens=400):
@@ -144,12 +146,11 @@ def generate_checked_v3(llm: LLMClient, system: str, facts: AccountFacts, check,
 
 
 def generate_note(llm: LLMClient, facts: AccountFacts) -> tuple[str, list[str]]:
-    return generate_checked_v3(
-        llm,
-        NARRATIVE_SYSTEM,
-        facts,
-        lambda t: check_text(t, facts, NARRATIVE_WORDS, facts_text_v3(facts)),
-    )
+    def check(text: str) -> list[str]:
+        problems = check_text(text, facts, NARRATIVE_WORDS, facts_text_v3(facts))
+        return problems + requirement_problems(text, facts)
+
+    return generate_checked_v3(llm, NARRATIVE_SYSTEM, facts, check)
 
 
 def generate_email(

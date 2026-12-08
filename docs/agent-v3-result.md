@@ -27,3 +27,12 @@ Added a check that flags requirement-style words in an email paragraph unless th
 ## Limits
 One auditor who wrote the prompts, blind to the checker's verdicts. 11 fresh cases per kind, one
 model, one run; the intervals are wide. The notes are still free text. The checker is vocabulary-level.
+
+## First live brief on real data, and two post-audit changes
+- The first v3 brief for a real account (Mozilla) was structurally correct and attributed
+  standards to the right post, but the note said the frameworks were "required" (the excerpt
+  said "knowledge of ... such as"), and a post title that exists only in the URL slug appeared
+  as if it were in the facts. 0 of 26 audited notes had unsupported statements, so this is one
+  real-data example, not a rate: the audit used short synthetic excerpts.
+- Changes made after seeing it: the requirement check now also applies to notes, and URLs are
+  no longer shown to the model (stored facts keep them). Prompt version v3.1. Not re-audited.

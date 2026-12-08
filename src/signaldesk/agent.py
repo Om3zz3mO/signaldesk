@@ -15,7 +15,7 @@ from signaldesk.transform.score import top_reasons
 
 log = logging.getLogger(__name__)
 
-PROMPT_VERSION = "v3"
+PROMPT_VERSION = "v3.1"
 NARRATIVE_WORDS = 90
 EMAIL_WORDS = 140
 MAX_SIGNALS = 6

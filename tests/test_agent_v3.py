@@ -12,6 +12,7 @@ from signaldesk.agent_v3 import (
     generate_email,
     generate_note,
     group_posts,
+    user_prompt_v3,
 )
 from signaldesk.llm import StubLLM
 
@@ -185,3 +186,18 @@ def test_requirement_wording_is_flagged_unless_the_facts_use_it():
     assert any("requirement" in p for p in problems)
     required = make_facts([sig("soc2", "SOC 2 is required for this role", 1)])
     assert check_paragraph("I noticed a post saying SOC 2 is required.", required) == []
+
+
+def test_the_model_prompt_hides_urls_but_the_stored_facts_keep_them():
+    facts = make_facts([sig("security_role", "Security Lead", 1)])
+    assert "jobs.example" not in user_prompt_v3(facts)
+    assert "Job post 1, dated 2026-12-05:" in user_prompt_v3(facts)
+    assert "jobs.example/1" in facts_text_v3(facts)
+
+
+def test_notes_are_checked_for_requirement_wording_too():
+    facts = make_facts([sig("iso27001", "knowledge of frameworks such as ISO 27001", 1)])
+    llm = StubLLM(["Post 1 lists ISO 27001 as required.", "Post 1 mentions ISO 27001."])
+    text, problems = generate_note(llm, facts)
+    assert (text, problems) == ("Post 1 mentions ISO 27001.", [])
+    assert "required" in llm.calls[1][1]
