@@ -18,8 +18,8 @@ def main() -> int:
     for text in s.preview:
         print("---\n" + text)
     print(
-        f"considered={s.considered} sent={s.sent} failed={s.failed} no_rep={s.no_rep} "
-        f"cooling_down={s.cooling_down} previewed={len(s.preview)}"
+        f"considered={s.considered} sent={s.sent} simulated={s.simulated} failed={s.failed} "
+        f"no_rep={s.no_rep} already_alerted={s.already_alerted} previewed={len(s.preview)}"
     )
     return 0
 

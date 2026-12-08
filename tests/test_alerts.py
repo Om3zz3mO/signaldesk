@@ -78,19 +78,9 @@ def test_rerun_same_day_sends_nothing(session):
     out = Outbox()
     assert send_daily_alerts(session, send=out, today=TODAY).sent == 1
     again = send_daily_alerts(session, send=out, today=TODAY)
-    assert (again.sent, again.cooling_down) == (0, 1)
+    assert (again.sent, again.already_alerted) == (0, 1)
     assert len(out.sent) == 1
     assert count(session, AlertSent) == 1
-
-
-def test_cooldown_expires_after_14_days(session):
-    make_rep(session, "de", ["DE"])
-    make_account(session, "acme", "DE", 80)
-    out = Outbox()
-    send_daily_alerts(session, send=out, today=TODAY)
-    assert send_daily_alerts(session, send=out, today=TODAY + timedelta(days=13)).sent == 0
-    assert send_daily_alerts(session, send=out, today=TODAY + timedelta(days=14)).sent == 1
-    assert len(out.sent) == 2
 
 
 def test_below_threshold_is_skipped(session):
@@ -153,17 +143,69 @@ def test_dry_run_writes_and_sends_nothing(session):
     assert count(session, AlertSent) == 0
     assert count(session, OutreachEvent) == 0
 
-
-def test_message_content_and_fake_rep_label(session):
-    make_rep(session, "Anna", ["DE"], chat=None)
+def test_message_content_for_a_real_rep(session):
+    make_rep(session, "Me", ["DE"], chat="42")
     make_account(session, "Acme GmbH", "DE", 78, url="https://jobs.example/1")
     out = Outbox()
     send_daily_alerts(session, send=out, today=TODAY)
     text, chat = out.sent[0]
-    assert chat is None
-    expected = "[for Anna] Call Acme GmbH today: mentions TISAX, hiring a security role. Score 78."
-    assert text.startswith(expected)
+    assert chat == "42"
+    assert text.startswith(
+        "Call Acme GmbH today: mentions TISAX, hiring a security role. Score 78."
+    )
     assert "Job post: https://jobs.example/1" in text
+
+
+def test_fake_rep_alert_is_recorded_but_never_sent(session):
+    rep = make_rep(session, "Anna", ["DE"], chat=None)
+    acc = make_account(session, "Acme GmbH", "DE", 78)
+    out = Outbox()
+    summary = send_daily_alerts(session, send=out, today=TODAY)
+    assert out.sent == []
+    assert (summary.sent, summary.simulated) == (0, 1)
+    assert count(session, AlertSent) == 1
+    event = session.scalars(select(OutreachEvent)).one()
+    assert event.payload["simulated"] is True
+    assert event.payload["text"].startswith("[for Anna] Call Acme GmbH today:")
+    session.refresh(acc)
+    assert acc.assigned_rep_id == rep.id
+    again = send_daily_alerts(session, send=out, today=TODAY + timedelta(days=1))
+    assert (again.simulated, again.already_alerted) == (0, 1)
+
+
+def test_simulated_alerts_use_up_the_reps_capacity(session):
+    make_rep(session, "fake", ["DE"], capacity=1, chat=None)
+    make_account(session, "first", "DE", 90)
+    make_account(session, "second", "DE", 80)
+    summary = send_daily_alerts(session, send=Outbox(), today=TODAY)
+    assert (summary.simulated, summary.no_rep) == (1, 1)
+
+
+def test_no_repeat_alert_unless_the_score_rose_by_ten(session):
+    make_rep(session, "de", ["DE"])
+    acc = make_account(session, "acme", "DE", 80)
+    out = Outbox()
+    send_daily_alerts(session, send=out, today=TODAY)
+    later = TODAY + timedelta(days=60)
+    assert send_daily_alerts(session, send=out, today=later).sent == 0
+    session.add(Score(account_id=acc.id, score=89, rules_version="v1", reasons=REASONS))
+    session.commit()
+    assert send_daily_alerts(session, send=out, today=later).sent == 0  # +9 is not enough
+    session.add(Score(account_id=acc.id, score=90, rules_version="v1", reasons=REASONS))
+    session.commit()
+    assert send_daily_alerts(session, send=out, today=later).sent == 1
+    assert len(out.sent) == 2
+
+
+def test_a_score_rise_on_the_same_day_does_not_alert_twice(session):
+    make_rep(session, "de", ["DE"])
+    acc = make_account(session, "acme", "DE", 70)
+    out = Outbox()
+    send_daily_alerts(session, send=out, today=TODAY)
+    session.add(Score(account_id=acc.id, score=95, rules_version="v1", reasons=REASONS))
+    session.commit()
+    assert send_daily_alerts(session, send=out, today=TODAY).sent == 0
+    assert len(out.sent) == 1
 
 
 def test_assignment_and_event_are_recorded(session):

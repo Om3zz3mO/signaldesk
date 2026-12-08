@@ -31,6 +31,7 @@ def main() -> int:
             sync_status, synced = sync.status, sync.rows_out
             alerts = send_daily_alerts(session)
             alerts_sent, alerts_failed = alerts.sent, alerts.failed
+            alerts_simulated = alerts.simulated
             polled = poll_opportunities(session, crm)
             stage_changes = polled.new_events
     except Exception:
@@ -39,9 +40,9 @@ def main() -> int:
 
     log.info(
         "daily run done: ingest=%s posts=%s new_signals=%s new_scores=%s sync=%s synced=%s "
-        "alerts=%s alerts_failed=%s stage_changes=%s",
+        "alerts=%s alerts_simulated=%s alerts_failed=%s stage_changes=%s",
         ingest_status, posts, new_signals, new_scores, sync_status, synced,
-        alerts_sent, alerts_failed, stage_changes,
+        alerts_sent, alerts_simulated, alerts_failed, stage_changes,
     )
     if posts == 0:
         log.error("source returned no posts; treating this as a failure")
