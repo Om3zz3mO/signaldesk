@@ -36,3 +36,11 @@ activity (verify the current rule). If the daily run stops, re-enable it in the 
   fails if you forget.
 - The weekly "Dependency drift" workflow tests the newest releases; a red run means an upstream
   release broke something, not that production is affected.
+
+## Scheduling reality
+- GitHub starts scheduled workflows late (observed: 9 to 12 hours after the 05:17 UTC cron).
+  Treat the schedule as "once a day, at a time GitHub chooses". Every stage is idempotent.
+- A workflow that never starts sends no failure alert, so `stale.yml` checks daily that a
+  successful ingest happened in the last 36 hours and sends a Telegram message if not.
+  It runs on the same platform, so it cannot catch GitHub pausing all schedules at once.
+- `/health` also shows `last_ingest_success`.
