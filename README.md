@@ -69,6 +69,7 @@ flowchart LR
 git clone https://github.com/Om3zz3mO/SingalDESK && cd SingalDESK
 pip install -r requirements-dev.txt && pip install --no-deps -e .
 cp .env.example .env          # fill in your own values; never commit .env
+.env; set +a
 alembic upgrade head
 python scripts/seed_reps.py
 python scripts/run_pipeline.py

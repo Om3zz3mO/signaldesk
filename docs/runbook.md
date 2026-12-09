@@ -44,3 +44,25 @@ activity (verify the current rule). If the daily run stops, re-enable it in the 
   successful ingest happened in the last 36 hours and sends a Telegram message if not.
   It runs on the same platform, so it cannot catch GitHub pausing all schedules at once.
 - `/health` also shows `last_ingest_success`.
+
+## Failure guide
+| Symptom | Likely cause | What to do |
+|---|---|---|
+| Telegram: "daily run FAILED" | any stage raised an error | open the linked run, read the last JSON log lines (each has a `run_id`), check `pipeline_runs` and `failed_records` in Neon |
+| "source returned no posts" | the job board changed or is down | open the API in a browser; the run is deliberately treated as failed |
+| `authentication failed` from Salesforce | wrong or expired client secret, or the External Client App policy changed | check the three `SF_*` secrets in Actions; rotate the secret if in doubt |
+| `REQUEST_LIMIT_EXCEEDED` or "stopping at N/M daily API calls" | the Salesforce daily limit | wait for the 24-hour window; the sync resumes where it left off |
+| Telegram warning: "some records failed" | a `partial` run | `select * from failed_records order by id desc limit 20;` |
+| alert step fails with an "empty secret" message | the secret exists in Codespaces but not in Actions | add it under Settings, Secrets, Actions |
+| first request to the API is slow | the free tier was asleep | wait up to a minute |
+| no run for more than a day | GitHub delayed or paused the schedule | check the Actions tab; the stale-run check messages you after 36 hours |
+
+## Manual operations
+Run inside a Codespace after exporting the environment variables:
+`python scripts/run_pipeline.py`, `python scripts/run_scoring.py`, `python scripts/sync_salesforce.py`,
+`python scripts/send_alerts.py --dry-run`, `python scripts/poll_opportunities.py`. Everything is idempotent.
+The agent: `python scripts/agent_brief.py --top 3`, then `python scripts/agent_review.py`.
+
+## Where secrets live
+Codespaces secrets (development), Actions secrets (scheduled jobs) and Render environment variables
+(the API). They are separate lists: a secret in one is not visible in the others.

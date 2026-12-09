@@ -154,3 +154,18 @@ My stated expectation was "security jobs without a compliance angle". The data m
   sample, but that is arithmetic on 4 posts chosen after seeing the picks: a hypothesis for a
   fresh snapshot. It also needs a GPU step the free production stack does not have.
 - Not changed: rules v1, the ICP texts, the 5% depth.
+
+## Conclusions
+- **Rules stay in production.** They are the only detector with a usable precision (83% for strong+maybe).
+- **Models rank better but cannot be cut.** For strong+maybe, weighted AUC on the gold set: rules 0.76,
+  Qwen 7B 0.89, ICP similarity 0.89, e5 + logistic regression 0.92. Training on 63 noisy weak labels added
+  almost nothing over three ICP descriptions. A cut-off chosen on the Hacker News pool transferred
+  badly (20-23% precision) and a rules-plus-top-5% hybrid cost about 45 points of precision for 12 of recall.
+- **The strong/maybe boundary is soft, for the labeller too**: 3 of 12 maybes became strong on a blind
+  re-label, close to how often Qwen 7B made the same call.
+- **Neither LLM ever predicted "vendor"**, so the hand-written blocklist stays.
+- **Hypotheses, written down before any test, for a fresh snapshot:** an ISO-only ICP description (2 of its
+  5 picks were real), and a cascade of embedding ranker then LLM check (about 74% precision and 65% recall
+  on four posts chosen after the fact), which would need a GPU step the free stack does not have.
+- **What would change the answer:** a second, independent Arbeitnow snapshot as a clean test set, more
+  strong examples (there were 13), and a second labeller.
