@@ -98,3 +98,8 @@ Python 3.11, PostgreSQL (Neon), SQLAlchemy and Alembic, httpx with tenacity, Fas
 GitHub Actions, Salesforce REST API, Telegram Bot API, Kaggle notebooks for the ML experiments,
 and an OpenAI-compatible LLM endpoint for the agent. About 350 tests, including Postgres
 integration tests in CI.
+
+## Data sources and credit
+Job data comes from the public API of [Arbeitnow](https://www.arbeitnow.com), which asks API users
+to credit and link back to it; every alert and note links to the original post. Hacker News
+"Who is hiring" threads were used only for offline experiments. See `docs/data-and-compliance.md`.
