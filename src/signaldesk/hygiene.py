@@ -81,3 +81,21 @@ def is_risky_path(path: str) -> str | None:
     if name.endswith(RISKY_SUFFIXES):
         return f"file type {name[name.rfind('.'):]}"
     return None
+
+
+SHINGLE = 8
+
+
+def tokens(text: str) -> list[str]:
+    return re.findall(r"\w+", text.casefold())
+
+
+def shingles(text: str, size: int = SHINGLE) -> set[str]:
+    words = tokens(text)
+    return {" ".join(words[i : i + size]) for i in range(len(words) - size + 1)}
+
+
+def overlap(line: str, corpus: set[str], size: int = SHINGLE) -> bool:
+    """True when the line repeats a run of `size` consecutive words found in the corpus."""
+    words = tokens(line)
+    return any(" ".join(words[i : i + size]) in corpus for i in range(len(words) - size + 1))

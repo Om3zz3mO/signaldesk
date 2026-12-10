@@ -1,4 +1,4 @@
-from signaldesk.hygiene import is_risky_path, redact, scan_line
+from signaldesk.hygiene import is_risky_path, overlap, redact, scan_line, shingles
 
 
 def found(line: str) -> list[str]:
@@ -59,3 +59,11 @@ def test_risky_paths():
     assert is_risky_path("gold_labeling.xlsx")
     for fine in (".env.example", "gold/labels.csv", "notebooks/a.ipynb", "docs/agent_eval_v3.json"):
         assert is_risky_path(fine) is None, fine
+
+
+def test_overlap_finds_copied_runs_of_words_ignoring_case_and_punctuation():
+    corpus = shingles("We are hiring a senior security engineer to own our ISO 27001 programme")
+    assert overlap("Note: we are hiring a senior security engineer to own", corpus)
+    assert overlap("WE ARE HIRING, A SENIOR security engineer to own!!!", corpus)
+    assert not overlap("hiring a senior engineer", corpus)
+    assert not overlap("a completely different sentence about something else here today", corpus)

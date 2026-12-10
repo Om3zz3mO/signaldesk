@@ -100,6 +100,4 @@ and an OpenAI-compatible LLM endpoint for the agent. About 350 tests, including 
 integration tests in CI.
 
 ## Data sources and credit
-Job data comes from the public API of [Arbeitnow](https://www.arbeitnow.com), which asks API users
-to credit and link back to it; every alert and note links to the original post. Hacker News
-"Who is hiring" threads were used only for offline experiments. See `docs/data-and-compliance.md`.
+Job data comes from the public API of [Arbeitnow](https://www.arbeitnow.com). Its terms (section 11) ask API users to link back to Arbeitnow.com and allow it to revoke API access at any time; every alert and note here links to the original post. Its general licence (section 2) allows personal, non-commercial use and forbids copying or public display of the site's materials, so this is a non-commercial portfolio project and **this repository contains no job-post descriptions or excerpts**: raw text stays in a private working folder and private datasets, and only job IDs (Arbeitnow URL slugs, which include the job title), labels and metrics are committed. Hacker News "Who is hiring" threads were used only for offline experiments; their terms were not checked. This is not legal advice.

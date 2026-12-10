@@ -20,7 +20,7 @@
 - Arbeitnow's public job-board API (the pipeline).
 - Hacker News "Who is hiring" threads via Algolia (ML experiments only, never the pipeline). Comments
   can contain a poster's name or contact email; they are kept in `data/` and in a private Kaggle dataset.
-- **Terms of use.** Arbeitnow asks API users to credit it and link back (taken from third-party descriptions of its terms, not from its terms page; read https://www.arbeitnow.com/terms before publishing). It may revoke API access. Hacker News terms were not checked: its data was used only for offline experiments.
+- **Terms of use (read from the primary source, 2026-12-10).** Section 11 of Arbeitnow's terms covers the API: it is provided as is, users agree to link back to Arbeitnow.com, and Arbeitnow may revoke API access at any time. Section 2, the website's general licence, allows personal non-commercial use only and forbids copying, mirroring or public display of its materials; it is unclear to me whether it also covers API data. This repository is a non-commercial portfolio project, links back to Arbeitnow in the README and in every alert, and contains no job-post descriptions or excerpts (checked against the raw posts before publishing); job IDs are Arbeitnow URL slugs, which include the job title. Hacker News terms were not checked: its data was used only for offline experiments.
 
 ## The LLM
 The agent sends company names and short public job-post excerpts to an OpenAI-compatible endpoint
