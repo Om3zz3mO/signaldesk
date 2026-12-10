@@ -66,7 +66,7 @@ flowchart LR
 ## Run it
 
 ```bash
-git clone https://github.com/Om3zz3mO/SingalDESK && cd SingalDESK
+git clone https://github.com/Om3zz3mO/signaldesk && cd signaldesk
 pip install -r requirements-dev.txt && pip install --no-deps -e .
 cp .env.example .env          # fill in your own values; never commit .env
 .env; set +a

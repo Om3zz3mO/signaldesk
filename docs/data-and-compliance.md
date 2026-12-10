@@ -20,7 +20,7 @@
 - Arbeitnow's public job-board API (the pipeline).
 - Hacker News "Who is hiring" threads via Algolia (ML experiments only, never the pipeline). Comments
   can contain a poster's name or contact email; they are kept in `data/` and in a private Kaggle dataset.
-- **Terms of use for both sources have not been verified yet.** Check them before publishing.
+- **Terms of use.** Arbeitnow asks API users to credit it and link back (taken from third-party descriptions of its terms, not from its terms page; read https://www.arbeitnow.com/terms before publishing). It may revoke API access. Hacker News terms were not checked: its data was used only for offline experiments.
 
 ## The LLM
 The agent sends company names and short public job-post excerpts to an OpenAI-compatible endpoint
