@@ -1,5 +1,7 @@
 # SignalDesk
 
+[![CI](https://github.com/Om3zz3mO/signaldesk/actions/workflows/ci.yml/badge.svg)](https://github.com/Om3zz3mO/signaldesk/actions/workflows/ci.yml)
+
 A backend for a go-to-market team: it finds companies that look like they are working on
 security compliance (ISO 27001, TISAX, SOC 2, NIS2), scores them with reasons a rep can read,
 puts them into a CRM, tells the right rep who to call and why, and drafts a research note and
@@ -57,7 +59,7 @@ flowchart LR
 - The gold set is **one Arbeitnow snapshot (1,397 posts), labelled by one person**: 13 strong, 29 maybe,
   349 none, 9 vendor. Intervals are wide and the labeller also wrote the prompts.
 - There are **no real "bought compliance" outcomes**. Everything is measured against my own labels.
-- A re-label of 30 posts showed the strong/maybe boundary is the unstable part (3 of 12 maybes became strong).
+- A re-label of 30 posts showed the strong/maybe boundary is the unstable part (3 of 12 maybes became strong). Counting those three as strong would lower the strong-only recall above from 100% to about 80%, so lead with the strong+maybe numbers.
 - The agent's checker looks at vocabulary, not meaning. Human approval is part of the design.
 - The CRM side runs against Salesforce Developer Edition, whose storage is far too small for the 100k test,
   so that test used a fake CRM.
@@ -69,7 +71,7 @@ flowchart LR
 git clone https://github.com/Om3zz3mO/signaldesk && cd signaldesk
 pip install -r requirements-dev.txt && pip install --no-deps -e .
 cp .env.example .env          # fill in your own values; never commit .env
-.env; set +a
+set -a; source .env; set +a
 alembic upgrade head
 python scripts/seed_reps.py
 python scripts/run_pipeline.py
@@ -78,7 +80,7 @@ python scripts/send_alerts.py --dry-run
 pytest
 ```
 
-Needs a Postgres database (`DATABASE_URL`). Salesforce, Telegram and the LLM are optional
+Use Python 3.11 (the lock files are resolved for it). Needs a Postgres database (`DATABASE_URL`). Salesforce, Telegram and the LLM are optional
 for the first steps; the variables are listed in `.env.example`. The Postgres tests run when
 `TEST_DATABASE_URL` points at a local database whose name ends in `test`.
 
@@ -96,8 +98,17 @@ for the first steps; the variables are listed in `.env.example`. The Postgres te
 
 Python 3.11, PostgreSQL (Neon), SQLAlchemy and Alembic, httpx with tenacity, FastAPI on Render,
 GitHub Actions, Salesforce REST API, Telegram Bot API, Kaggle notebooks for the ML experiments,
-and an OpenAI-compatible LLM endpoint for the agent. About 350 tests, including Postgres
+and an OpenAI-compatible LLM endpoint for the agent. About 370 tests, including Postgres
 integration tests in CI.
 
 ## Data sources and credit
 Job data comes from the public API of [Arbeitnow](https://www.arbeitnow.com). Its terms (section 11) ask API users to link back to Arbeitnow.com and allow it to revoke API access at any time; every alert and note here links to the original post. Its general licence (section 2) allows personal, non-commercial use and forbids copying or public display of the site's materials, so this is a non-commercial portfolio project and **this repository contains no job-post descriptions or excerpts**: raw text stays in a private working folder and private datasets, and only job IDs (Arbeitnow URL slugs, which include the job title), labels and metrics are committed. Hacker News "Who is hiring" threads were used only for offline experiments; their terms were not checked. This is not legal advice.
+
+## What I would do next
+- Test on a second, independent Arbeitnow snapshot, with the hypotheses (an ISO-only ICP text, an
+  embedding-then-LLM cascade) written down before running anything.
+- Add a second labeller and tighten the guide for senior security roles that name no standard.
+- Read Salesforce field history, so a deal that moves through two stages between polls is not missed.
+- Re-audit the agent on more real accounts: the email subject takes the first role title, which
+  is not always the most relevant post.
+- Enrich company size, so the size rules in the score can fire.
