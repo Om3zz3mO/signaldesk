@@ -1,6 +1,9 @@
 [project]
 name = "signaldesk"
 version = "0.1.0"
+description = "GTM data backend: public job-post signals, scoring, Salesforce sync, Telegram alerts, human-approved agent drafts"
+readme = "README.md"
+license = "MIT"
 requires-python = ">=3.11"
 dependencies = [
   "httpx",
@@ -35,7 +38,7 @@ testpaths = ["tests"]
 pythonpath = ["src"]
 
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]

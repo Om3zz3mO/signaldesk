@@ -90,9 +90,10 @@ for the first steps; the variables are listed in `.env.example`. The Postgres te
 - `docs/icp-and-signals.md`: who the target customer is and why each signal matters
 - `docs/data-and-compliance.md`: what data is used and stored
 - `docs/runbook.md`: what to do when something breaks
-- `docs/ml-experiments.md`, `docs/scaling.md`, `docs/agent-eval.md`, `docs/agent-v3-result.md`
+- `docs/ml-experiments.md`, `docs/scaling.md`, `docs/agent-eval.md`, `docs/agent-v3-result.md`, `docs/agent-v3-preregistration.md`
 - `docs/postmortem.md`: a real bug and how it was found
 - `docs/demo.md`: a two-minute demo script
+- `docs/scripts.md`: what every script in `scripts/` does
 
 ## Stack
 
