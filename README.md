@@ -70,7 +70,7 @@ flowchart LR
 ```bash
 git clone https://github.com/Om3zz3mO/signaldesk && cd signaldesk
 pip install -r requirements-dev.txt && pip install --no-deps -e .
-cp .env.example .env          # fill in your own values; never commit .env
+cp .env.example .env          # fill in your own values (never commit .env)
 set -a; source .env; set +a
 alembic upgrade head
 python scripts/seed_reps.py
